@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { path, type Lang } from '../i18n';
 import { site } from '../data/site';
-import { runs, totalRaters, average } from '../data/reviews';
+import { masterclassRuns as runs, masterclassRaters as totalRaters, average } from '../data/reviews';
 import '../styles/training.css';
 
 interface Props { lang: Lang }
@@ -14,8 +14,8 @@ const num = (n: number) => n.toLocaleString(lang === 'nl' ? 'nl-NL' : 'en-GB');
 
 const copy = {
   nl: {
-    title: 'Masterclass Effectief vergaderen: psychologie, praktijk en AI | Jesco Trainingen',
-    description: 'Incompany masterclass effectief vergaderen: de psychologie van vergaderen, een agenda-oefening en AI voor notulen en actiepunten. 2 à 3 uur op locatie, in jullie huisstijl. Prijs op aanvraag.',
+    title: 'Masterclass Effectief vergaderen | Jesco Trainingen',
+    description: 'Masterclass op locatie: de psychologie van vergaderen, een agenda-oefening en AI voor notulen en actiepunten. 2 à 3 uur, prijs op aanvraag.',
     label: 'masterclass',
     h1: 'Effectief vergaderen',
     lead: 'Een masterclass over wat er onder de oppervlakte van een vergadering speelt, en hoe je dat gebruikt. Met een agenda-oefening en AI voor notulen en actiepunten. Psychologie, praktijk en AI in één sessie.',
@@ -84,8 +84,8 @@ const copy = {
     ],
   },
   en: {
-    title: 'Effective Meetings masterclass: psychology, practice and AI | Jesco Trainingen',
-    description: 'An in-house masterclass on effective meetings: the psychology of meetings, an agenda exercise and AI for minutes and action points. 2–3 hours at your office, in your house style. Price on request.',
+    title: 'Effective Meetings masterclass | Jesco Trainingen',
+    description: 'In-house masterclass: the psychology of meetings, an agenda exercise and AI for minutes and action points. 2 to 3 hours, price on request.',
     label: 'masterclass',
     h1: 'Effective meetings',
     lead: 'A masterclass on what goes on beneath the surface of a meeting, and how to use it. With an agenda exercise and AI for minutes and action points. Psychology, practice and AI in one session.',
@@ -186,7 +186,7 @@ const schema = [
 ---
 <Base lang={lang} title={copy.title} description={copy.description} schema={schema}>
   <div class="tp">
-    <PageHead label={copy.label} title={copy.h1} lead={copy.lead} />
+    <PageHead title={copy.h1} lead={copy.lead} />
 
     <div class="wrap">
       <p class="proof label">

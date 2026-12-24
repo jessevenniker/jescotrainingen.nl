@@ -1,0 +1,154 @@
+---
+// Eén view voor de vier themapagina's. De teksten staan in src/data/services.ts.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import TrafficLight from '../components/TrafficLight.astro';
+import { path, type Lang } from '../i18n';
+import { site } from '../data/site';
+import { services, serviceKeys, type ServiceKey } from '../data/services';
+import foto from '../assets/images/jesse-uitleg.jpg';
+
+interface Props { lang: Lang; service: ServiceKey }
+const { lang, service } = Astro.props;
+const c = services[service][lang];
+const L = (nl: string, en: string) => (lang === 'en' ? en : nl);
+const url = new URL(path(service, lang), site.url).href;
+const priced = !c.isNew;
+const mail = `mailto:${site.email}?subject=${encodeURIComponent(c.name)}`;
+
+const schema = [
+  {
+    '@context': 'https://schema.org', '@type': 'Service', '@id': `${url}#service`,
+    name: c.h1, serviceType: c.name, description: c.description, url,
+    provider: { '@id': `${site.url}/#organization` },
+    areaServed: { '@type': 'Country', name: 'NL' },
+    availableLanguage: ['nl', 'en'],
+    ...(priced ? { offers: { '@type': 'Offer', url, priceSpecification: { '@type': 'PriceSpecification', minPrice: site.priceFrom, priceCurrency: site.currency, valueAddedTaxIncluded: false } } } : {}),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: L('nl-NL', 'en'),
+    mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: site.name, item: new URL(path('home', lang), site.url).href },
+      { '@type': 'ListItem', position: 2, name: L('Trainingen', 'Training'), item: new URL(path('training', lang), site.url).href },
+      { '@type': 'ListItem', position: 3, name: c.name, item: url },
+    ],
+  },
+];
+const others = serviceKeys.filter((k) => k !== service);
+---
+<Base lang={lang} title={c.title} description={c.description} schema={schema}>
+  <PageHead title={c.h1} lead={c.lead} />
+
+  <section class="wrap section two">
+    <h2>{c.introH}</h2>
+    <div class="text">{c.intro.map((p) => <p>{p}</p>)}</div>
+  </section>
+
+  <section class="core">
+    <div class="wrap section">
+      <h2>{c.coreH}</h2>
+      <p class="lead core__p">{c.coreP}</p>
+      <dl>
+        {c.core.map((i) => (
+          <div>
+            <dt>{i.h}</dt>
+            <dd>
+              <p>{i.p}</p>
+              {i.quote && <blockquote>{i.quote}</blockquote>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  {c.traffic && <TrafficLight lang={lang} />}
+
+  <section class="wrap section two two--foto">
+    <div>
+      <h2>{c.doH}</h2>
+      <ul class="do">{c.do.map((d) => <li>{d}</li>)}</ul>
+      {c.isNew && <p class="new">{c.isNew}</p>}
+    </div>
+    <Image src={foto} alt={L('Jesse Venniker legt iets uit voor een whiteboard', 'Jesse Venniker explaining something at a whiteboard')} widths={[400, 650]} sizes="(max-width: 820px) calc(100vw - 48px), 420px" />
+  </section>
+
+  {c.proof && (
+    <section class="proof">
+      <div class="wrap section two">
+        <h2>{c.proof.h}</h2>
+        <div class="text">{c.proof.p.map((p) => <p>{p}</p>)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="wrap section two">
+    <h2>{L('Veelgestelde vragen', 'Frequently asked questions')}</h2>
+    <div class="faq">
+      {c.faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap section two">
+      <div>
+        <h2>{L('Zullen we kijken of het past?', 'Shall we see if it fits?')}</h2>
+        <p class="lead end__p">{L('Een eerste gesprek duurt ongeveer drie kwartier. Past het niet, dan zeg ik dat ook.', 'A first conversation takes about 45 minutes. If it isn’t a fit, I’ll tell you.')}</p>
+        <a class="btn btn--lime" href={mail}>{L('Mail Jesse', 'Email Jesse')}</a>
+      </div>
+      <dl class="facts">{c.facts.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+    </div>
+  </section>
+
+  <section class="wrap section two">
+    <h2>{L('Andere trainingen', 'Other training')}</h2>
+    <ul class="links">
+      <li><a href={path('training', lang)}>{L('AI in je werk, de basistraining', 'AI at work, the core training')}</a></li>
+      {others.map((k) => <li><a href={path(k, lang)}>{services[k][lang].name}</a></li>)}
+      <li><a href={path('masterclass', lang)}>{L('Masterclass Effectief vergaderen', 'Effective Meetings masterclass')}</a></li>
+    </ul>
+  </section>
+
+  {c.sources && (
+    <section class="wrap sources">
+      <h2>{L('Bronnen', 'Sources')}</h2>
+      <ul>{c.sources.map(([t, u]) => <li><a href={u} rel="noopener">{t}</a></li>)}</ul>
+      <p>{L('Laatst gecontroleerd op 24 december 2026.', 'Last checked on 24 December 2026.')}</p>
+    </section>
+  )}
+</Base>
+
+<style>
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 32px 72px; align-items: start; }
+  .two--foto { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; }
+  .two--foto img { width: 100%; height: auto; border-radius: 24px; }
+  h2 { font-size: clamp(1.9rem, 3.4vw, 2.9rem); }
+  .text { display: flex; flex-direction: column; gap: 1.1em; max-width: 42rem; font-size: 1.1875rem; line-height: 1.6; color: var(--ink-2); }
+  .core { background: var(--paper-2); }
+  .core__p { margin-top: 16px; max-width: 42rem; }
+  .core dl { margin: 44px 0 0; display: flex; flex-direction: column; gap: 38px; }
+  .core dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 8px 56px; }
+  .core dt { font-size: 1.5rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+  .core dd { margin: 0; font-size: 1.125rem; line-height: 1.55; max-width: 42rem; }
+  .core blockquote { margin: 14px 0 0; padding: 20px 24px; background: #fff; border-radius: 4px 20px 20px 20px; }
+  .do { margin: 28px 0 0; padding-left: 1.15em; display: flex; flex-direction: column; gap: 14px; font-size: 1.1875rem; line-height: 1.5; max-width: 38rem; }
+  .do li::marker { color: var(--green); }
+  .new { margin-top: 28px; padding: 20px 24px; background: var(--lime); border-radius: 16px; max-width: 38rem; }
+  .proof { background: var(--lime); }
+  .proof .text { color: var(--ink); }
+  .end__p { margin: 18px 0 28px; max-width: 34rem; }
+  .facts { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 32px; font-size: 1.125rem; }
+  .facts dt { color: var(--on-dark-3); } .facts dd { margin: 0; }
+  .links { list-style: none; margin: 0; padding: 0; font-size: clamp(1.25rem, 2vw, 1.6rem); font-weight: 500; display: flex; flex-direction: column; gap: 14px; }
+  .links a, .sources a { text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+  .sources { padding-bottom: var(--section); font-size: 1rem; color: var(--ink-2); }
+  .sources h2 { font-size: 1.25rem; } .sources ul { margin: 10px 0; padding-left: 1.1em; }
+  @media (max-width: 820px) {
+    .two, .two--foto, .core dl > div { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

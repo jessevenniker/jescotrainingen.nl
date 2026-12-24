@@ -23,7 +23,7 @@ const isCurrent = (href: string) => current === href || (href !== path('home', l
 <header class="site-header">
   <div class="wrap site-header__inner">
     <a href={path('home', lang)} class="brand" aria-label={lang === 'nl' ? 'Jesco Trainingen, naar de homepage' : 'Jesco Trainingen, go to homepage'}>
-      <Logo />
+      <Logo dark />
       <span class="brand__name">Jesco Trainingen</span>
     </a>
 
@@ -40,11 +40,11 @@ const isCurrent = (href: string) => current === href || (href !== path('home', l
             {i > 0 && <span aria-hidden="true">/</span>}
             {code === lang
               ? <span class="lang__item is-active" aria-current="true">{code}</span>
-              : <a class="lang__item" href={otherHref} hreflang={code} lang={code}>{code === 'nl' ? 'nl' : 'en'}<span class="visually-hidden">{code === 'nl' ? ' – Nederlands' : ' – English'}</span></a>}
+              : <a class="lang__item" href={otherHref} hreflang={code} lang={code}>{code === 'nl' ? 'nl' : 'en'}<span class="visually-hidden">{code === 'nl' ? ' Nederlands' : ' English'}</span></a>}
           </>
         ))}
       </div>
-      <a class="btn btn--primary header-cta" href={`${path('home', lang)}#teamscan`}>{s.cta.scan}</a>
+      <a class="btn btn--lime header-cta" href={`${path('home', lang)}#teamscan`}>{s.cta.scan}</a>
     </div>
 
     <details class="nav--mobile">
@@ -61,25 +61,27 @@ const isCurrent = (href: string) => current === href || (href !== path('home', l
 </header>
 
 <style>
-  .site-header { border-bottom: 1px solid var(--rule); background: var(--paper); position: relative; z-index: 20; }
+  .site-header { background: var(--forest); color: var(--on-dark); position: relative; z-index: 20; }
   .site-header__inner { display: flex; align-items: center; gap: 16px 36px; padding-block: 16px; }
-  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); flex-shrink: 0; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; flex-shrink: 0; }
   .brand__name { font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; }
   .nav { display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 0.95rem; flex-grow: 1; }
   .nav a { text-decoration: none; padding-block: 10px; }
-  .nav a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 0.45em; }
+  .nav a:hover, .brand:hover { color: var(--lime); }
+  .nav a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 2px; text-underline-offset: 0.45em; }
   .site-header__end { display: flex; align-items: center; gap: 20px; }
-  .lang { display: flex; gap: 6px; font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); }
-  .lang__item { padding: 10px 2px; text-decoration: none; color: var(--muted); }
-  .lang__item.is-active { color: var(--ink); font-weight: 500; }
-  a.lang__item:hover { color: var(--green); text-decoration: underline; }
+  .lang { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 0.9375rem; color: var(--on-dark-3); }
+  .lang__item { padding: 10px 2px; text-decoration: none; color: var(--on-dark-3); }
+  .lang__item.is-active { color: var(--on-dark); font-weight: 500; }
+  a.lang__item:hover { color: var(--lime); text-decoration: underline; }
   .header-cta { min-height: 44px; padding: 0 18px; font-size: 0.95rem; }
   .nav--mobile { display: none; margin-left: auto; position: relative; }
-  .nav--mobile summary { list-style: none; cursor: pointer; font-family: var(--mono); font-size: 0.875rem; padding: 12px 14px; border: 1px solid var(--ink); border-radius: 8px; min-height: 44px; }
+  .nav--mobile summary { list-style: none; cursor: pointer; font-family: var(--mono); font-size: 0.875rem; padding: 10px 16px; border: 1px solid var(--on-dark-3); border-radius: 999px; min-height: 44px; }
   .nav--mobile summary::-webkit-details-marker { display: none; }
-  .nav--mobile nav { position: absolute; right: 0; top: calc(100% + 8px); width: min(86vw, 320px); background: var(--paper); border: 1px solid var(--ink); border-radius: 10px; padding: 8px 18px 18px; display: flex; flex-direction: column; box-shadow: 0 24px 48px -24px rgba(15, 34, 25, 0.35); }
+  .nav--mobile nav { position: absolute; right: 0; top: calc(100% + 8px); width: min(86vw, 320px); background: var(--paper); color: var(--ink); border: 0; border-radius: 16px; padding: 8px 18px 18px; display: flex; flex-direction: column; box-shadow: 0 24px 48px -24px rgba(15, 34, 25, 0.35); }
   .nav--mobile nav a:not(.btn) { padding: 12px 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
   .nav--mobile nav .btn { margin-top: 16px; }
+  .nav--mobile nav a:not(.btn):hover { color: var(--green); }
   .nav__lang { font-family: var(--mono); font-size: 0.875rem; }
   @media (min-width: 1081px) { .nav__lang { display: none; } }
   @media (max-width: 1080px) {

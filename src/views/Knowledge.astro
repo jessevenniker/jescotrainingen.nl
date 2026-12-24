@@ -25,11 +25,11 @@ const anchor = lang === 'nl' ? 'onderzoek' : 'research';
 
 const copy = {
   nl: {
-    title: 'Kennisbank: onderzoek en artikelen over AI op het werk | Jesco Trainingen',
-    description: 'Artikelen en onderzoek over AI op het werk: vertrouwen, werkdruk, productiviteit en gedrag. Met gecontroleerde bronnen en elke week een nieuw artikel.',
+    title: 'Kennisbank over AI op het werk | Jesco Trainingen',
+    description: 'Artikelen en onderzoek over AI op het werk: vertrouwen, werkdruk, productiviteit en gedrag. Met gecontroleerde bronnen.',
     label: 'kennisbank',
     h1: 'AI, gedrag en werk.',
-    lead: 'Artikelen over hoe mensen met AI werken, en daaronder wat onderzoek er tot nu toe over zegt. Altijd met bronnen, elke week een nieuw artikel.',
+    lead: 'Artikelen over hoe mensen met AI werken, en daaronder wat onderzoek er tot nu toe over zegt. Altijd met bronnen.',
     jumpArticles: 'Artikelen',
     jumpResearch: 'Onderzoek in het kort',
     read: 'Lees artikel',
@@ -37,11 +37,11 @@ const copy = {
     min: 'min lezen',
   },
   en: {
-    title: 'Insights: research and articles on AI at work | Jesco Trainingen',
-    description: 'Articles and research on AI at work: trust, workload, productivity and behaviour. Every source checked, with a new article every week.',
+    title: 'Insights on AI at work | Jesco Trainingen',
+    description: 'Articles and research on AI at work: trust, workload, productivity and behaviour. Every source checked.',
     label: 'insights',
     h1: 'AI, behaviour and work.',
-    lead: 'Articles on how people work with AI, followed by what the research says so far. Always sourced, with a new article every week.',
+    lead: 'Articles on how people work with AI, followed by what the research says so far. Always sourced.',
     jumpArticles: 'Articles',
     jumpResearch: 'Research at a glance',
     read: 'Read article',
@@ -71,7 +71,7 @@ const schema = [
 ];
 ---
 <Base lang={lang} title={copy.title} description={copy.description} schema={schema}>
-  <PageHead label={copy.label} title={copy.h1} lead={copy.lead} />
+  <PageHead title={copy.h1} lead={copy.lead} />
   <nav class="wrap jump" aria-label={copy.label}>
     <a href="#artikelen">{copy.jumpArticles} <span class="label">{articles.length}</span></a>
     <a href={`#${anchor}`}>{copy.jumpResearch} <span class="label">{list.length}</span></a>
@@ -90,7 +90,7 @@ const schema = [
             {featured.data.summary.map((p) => <li>{p}</li>)}
           </ol>
         )}
-        <span class="feature__read">{copy.read} →</span>
+        <span class="feature__read">{copy.read}</span>
       </a>
     )}
     <ul class="articles">

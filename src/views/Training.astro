@@ -10,7 +10,8 @@ import { site } from '../data/site';
 import { runs, totalRaters, average } from '../data/reviews';
 import '../styles/training.css';
 import { Image } from 'astro:assets';
-import whiteboardFoto from '../assets/images/training-whiteboard.jpg';
+import lokaalFoto from '../assets/images/jesse-lokaal.jpg';
+import { services, serviceKeys } from '../data/services';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -22,17 +23,17 @@ const thinkArticle = kb({ nl: 'denk-je-nog-zelf-als-ai-meedenkt', en: 'are-you-s
 
 const copy = {
   nl: {
-    title: 'AI-training voor teams, vanuit de psychologie | Jesco Trainingen',
-    description: 'Incompany AI-training van een dagdeel voor teams, gebouwd op de psychologie van gedrag. Oefenen met eigen werk, AI terecht vertrouwen en werken aan AI-geletterdheid. Vanaf €1.250 excl. btw.',
+    title: 'AI-training voor teams: AI in je werk | Jesco Trainingen',
+    description: 'AI-training van een dagdeel op locatie, gebouwd op psychologie. Oefenen met eigen werk, antwoorden controleren en afspraken maken. Vanaf €1.250 excl. btw.',
     label: 'de training',
-    h1: 'AI in je werk',
+    h1: 'AI-training voor je team',
     lead: 'Een AI-training van een dagdeel, gebouwd op de psychologie van gedrag. Je team leert waarom AI zo overtuigend klinkt, wanneer je het kunt vertrouwen en hoe het in je eigen werk past. Zodat AI geen hobby van een paar mensen blijft.',
     proof: [`${runs.length} trainingen`, `${totalRaters} deelnemers`, `gemiddeld een ${num(average)}`],
     proofLink: 'Bekijk de ervaringen',
     video: {
       src: '/video/ai-workshop.mp4',
       poster: '/video/ai-workshop-poster.jpg',
-      caption: 'het dagdeel in 39 seconden · zonder geluid',
+      caption: 'Het dagdeel in 39 seconden, zonder geluid',
       description: 'Video van 39 seconden zonder geluid. AI geeft een zelfverzekerd antwoord met een verzonnen bron: klinkt overtuigend, klopt niet altijd. Daarna kiest een taalmodel het meest waarschijnlijke woord, naast een meter die loopt van te weinig naar te veel vertrouwen. Dan een goede vraag aan AI in vijf delen: rol, context, grenzen, toon en vervolgstap, met het antwoord zonder en met die opbouw. Tot slot sluiten collega’s één voor één aan: geen hobby van een paar mensen.',
     },
     forH2: 'Voor wie',
@@ -49,8 +50,8 @@ const copy = {
       ['Klantenservice', 'Een antwoord op een lastige klacht: vriendelijk, duidelijk en binnen jullie afspraken.', 'Waar het misgaat: AI belooft makkelijk iets wat jullie niet waarmaken. Je leert grenzen meegeven in je vraag.'],
     ],
     howH2: 'Hoe het werkt',
-    photoAlt: 'Een deelnemer schrijft op het whiteboard terwijl Jesse meekijkt. Op het scherm: een behandelingsplan per agendapunt.',
-    photoCaption: 'Uit de masterclass vergaderen: deelnemers werken zelf, met hun eigen agenda als oefenmateriaal.',
+    photoAlt: 'Jesse Venniker in een trainingsruimte, naast een scherm met de vraag: één inzicht dat jij morgen toepast?',
+    photoCaption: 'Zo sluit ik af: iedereen kiest één ding om morgen te proberen.',
     steps: [
       ['01', 'Intake', 'Een gesprek met jou van ongeveer drie kwartier. Wat speelt er in je team, waar wil je naartoe, welke tools gebruiken jullie? De kern van de training staat vast, de rest stemmen we hierop af.'],
       ['02', 'Het dagdeel', 'Twee à drie uur bij jullie op locatie, in drie delen: hoe AI denkt en hoe wij denken, prompten met eigen werk, en afspraken en het gesprek. Met slides en werkbladen in jullie huisstijl.'],
@@ -72,7 +73,7 @@ const copy = {
     ],
     literacyH2: 'Werken aan AI-geletterdheid',
     literacyP: [
-      'Sinds februari 2025 vraagt de Europese AI-verordening (artikel 4 van de AI Act) organisaties die AI gebruiken om werk te maken van AI-geletterdheid bij hun medewerkers. De wet schrijft geen vaste cursus voor. Wel moet je kunnen laten zien wat je eraan doet.',
+      'Sinds februari 2025 vraagt de Europese AI-verordening (artikel 4 van de AI Act) organisaties die AI gebruiken om werk te maken van AI-geletterdheid bij hun medewerkers. De wet schrijft geen vaste cursus voor. Een certificaat is niet nodig. Het is wel handig om zelf bij te houden wat je doet.',
       'Deze training helpt je daarbij. Je team leert hoe AI werkt, waar de risico’s zitten en welke afspraken jullie maken. Daarnaast krijg je:',
     ],
     literacyItems: [
@@ -112,7 +113,7 @@ const copy = {
       ['Met welke AI-tool werken we?', 'Met wat jullie al gebruiken: ChatGPT, Copilot, Gemini of iets anders. De aanpak werkt in elke tool. Heeft jullie organisatie nog niets, dan bespreken we in de intake waar je mee kunt beginnen.'],
       ['Is het materiaal in onze eigen huisstijl?', 'Ja. De slides en eventuele werkbladen krijgen jullie kleuren en jullie logo. Dat zit bij de prijs in. Zo past het materiaal na de training gewoon tussen jullie eigen documenten.'],
       ['Gaat de training ook over werkdruk en het milieu?', 'Ja. AI kan werkdruk verhogen, bijvoorbeeld door het vele nakijken, en elke vraag kost stroom en water. We bespreken wat onderzoek daarover zegt en nemen het mee in jullie afspraken: minder tools, vaste momenten om AI-werk na te lopen, en bewust kiezen wanneer je AI níet gebruikt.'],
-      ['Is dit een Copilot- of ChatGPT-cursus?', 'Nee. Het is geen uitleg van knoppen en menu’s, maar een training in hoe je team AI goed en verantwoord inzet. Het past goed na een toolcursus.'],
+      ['Is dit een Copilot- of ChatGPT-cursus?', 'Het is geen uitleg van knoppen en menu’s. Werken jullie met Copilot, dan oefenen we wel in Copilot, met jullie eigen mail, overleg en verslagen.'],
       ['Wat kost het?', 'De training kost vanaf €1.250 excl. btw per groep, inclusief intake, de meting na vier weken, deelnamebewijzen en het verslag. De precieze prijs hoor je na de intake.'],
       ['Kunnen we dit combineren met de masterclass vergaderen?', 'Ja. Beide trainingen zijn samen te boeken, bijvoorbeeld op één dag of met een paar weken ertussen. In de intake kijken we wat het beste past.'],
       ['Waar vindt de training plaats?', 'Bij jullie op locatie. Een ruimte met een scherm is genoeg. Deelnemers nemen hun eigen laptop mee.'],
@@ -122,17 +123,17 @@ const copy = {
     ],
   },
   en: {
-    title: 'AI training for teams, grounded in psychology | Jesco Trainingen',
-    description: 'A half-day, in-house AI training for teams, built on the psychology of behaviour. Practise on your own work, trust AI where it makes sense and build AI literacy. From €1,250 excl. VAT.',
+    title: 'AI training for teams: AI at work | Jesco Trainingen',
+    description: 'Half-day, in-house AI training built on psychology. Practise on your own work, check answers and make team agreements. From €1,250 excl. VAT.',
     label: 'the training',
-    h1: 'AI at work',
+    h1: 'AI training for your team',
     lead: 'A half-day AI training built on the psychology of behaviour. Your team learns why AI sounds so convincing, when it can be trusted and how it fits into their own work. So AI stops being a side project for a few enthusiasts.',
     proof: [`${runs.length} sessions`, `${totalRaters} participants`, `average score ${num(average)}`],
     proofLink: 'See the reviews',
     video: {
       src: '/video/ai-workshop-en.mp4',
       poster: '/video/ai-workshop-en-poster.jpg',
-      caption: 'the session in 39 seconds · no sound',
+      caption: 'The session in 39 seconds, no sound',
       description: 'A 39-second video without sound. AI gives a confident answer with a made-up source: sounds convincing, isn’t always right. Next, a language model picks the most likely word, next to a meter running from too little to too much trust. Then a good prompt in five parts: role, context, limits, tone and next step, with the answer without and with that structure. Finally, colleagues join one by one: not a side project for a few enthusiasts.',
     },
     forH2: 'Who it’s for',
@@ -149,8 +150,8 @@ const copy = {
       ['Customer service', 'A reply to a tricky complaint: friendly, clear and within your own policies.', 'Where it goes wrong: AI easily promises things you can’t deliver. You learn to build limits into your prompt.'],
     ],
     howH2: 'How it works',
-    photoAlt: 'A participant writes on the whiteboard while Jesse looks on. On the screen: a plan for each agenda item.',
-    photoCaption: 'From the meetings masterclass: participants do the work themselves, using their own agenda as practice material.',
+    photoAlt: 'Jesse Venniker in a training room, next to a screen asking: one insight you’ll use tomorrow?',
+    photoCaption: 'How I end a session: everyone picks one thing to try tomorrow.',
     steps: [
       ['01', 'Intake', 'A conversation with you of about 45 minutes. What’s going on in your team, where do you want to get to, which tools do you use? The core of the training is fixed; the rest is shaped around this.'],
       ['02', 'The session', 'Two to three hours at your office, in three parts: how AI thinks and how we think, prompting with your own work, and agreements and the conversation. With slides and worksheets in your house style.'],
@@ -172,7 +173,7 @@ const copy = {
     ],
     literacyH2: 'Building AI literacy',
     literacyP: [
-      'Since February 2025, the EU AI Act (Article 4) asks organisations that use AI to take steps on AI literacy among their staff. The law doesn’t prescribe a specific course. But you do need to be able to show what you’re doing about it.',
+      'Since February 2025, the EU AI Act (Article 4) asks organisations that use AI to take steps on AI literacy among their staff. The law doesn’t prescribe a specific course. You don’t need a certificate, but it helps to keep your own record of what you do.',
       'This training helps with that. Your team learns how AI works, where the risks are and which agreements you make together. You also get:',
     ],
     literacyItems: [
@@ -212,7 +213,7 @@ const copy = {
       ['Which AI tool do we use?', 'Whatever you already have: ChatGPT, Copilot, Gemini or something else. The approach works in any tool. If your organisation hasn’t picked one yet, we’ll talk about where to start during the intake.'],
       ['Are the materials in our own house style?', 'Yes. The slides and any worksheets get your colours and your logo. That’s included in the price, so the materials fit right in with your own documents afterwards.'],
       ['Does the training cover workload and the environment?', 'Yes. AI can increase workload, for example through all the checking, and every prompt costs electricity and water. We look at what research says and build it into your team agreements: fewer tools, set times to review AI work, and choosing when not to use AI.'],
-      ['Is this a Copilot or ChatGPT course?', 'No. It isn’t a walkthrough of buttons and menus. It’s about how your team uses AI well and responsibly. It works well as a follow-up to a tool course.'],
+      ['Is this a Copilot or ChatGPT course?', 'It isn’t a walkthrough of buttons and menus. If you work with Copilot, we do practise in Copilot, with your own email, meetings and minutes.'],
       ['What does it cost?', 'From €1,250 excl. VAT per group, including the intake, the four-week check-in, certificates and the report. You’ll get the exact price after the intake.'],
       ['Can we combine this with the meetings masterclass?', 'Yes. Both trainings can be booked together, on the same day or a few weeks apart. We’ll work out what fits best during the intake.'],
       ['Where does it take place?', 'At your office. A room with a screen is all you need. Participants bring their own laptops.'],
@@ -260,7 +261,7 @@ const schema = [
 ---
 <Base lang={lang} title={copy.title} description={copy.description} schema={schema}>
   <div class="tp">
-    <PageHead label={copy.label} title={copy.h1} lead={copy.lead} />
+    <PageHead title={copy.h1} lead={copy.lead} />
 
     <div class="wrap">
       <p class="proof label">
@@ -310,7 +311,7 @@ const schema = [
     </section>
 
     <figure class="wrap tp-photo">
-      <Image src={whiteboardFoto} alt={copy.photoAlt} widths={[600, 1000, 1400, 1750]} sizes="(max-width: 1180px) calc(100vw - 48px), 1100px" />
+      <Image src={lokaalFoto} alt={copy.photoAlt} widths={[600, 1000, 1495]} sizes="(max-width: 1180px) calc(100vw - 48px), 1100px" />
       <figcaption>{copy.photoCaption}</figcaption>
     </figure>
 
@@ -398,10 +399,16 @@ const schema = [
       </div>
     </section>
 
+    <section class="wrap section split">
+      <h2 class="split__h">{lang === 'nl' ? 'Trainingen per onderwerp' : 'Training by topic'}</h2>
+      <ul class="topics split__body">
+        {serviceKeys.map((k) => <li><a href={path(k, lang)}>{services[k][lang].name}</a><p>{services[k][lang].lead}</p></li>)}
+      </ul>
+    </section>
+
     <section class="wrap" style="padding-bottom: var(--section)">
       <div class="crosslink">
         <div class="stack" style="--gap: 10px">
-          <span class="label">{copy.crossLabel}</span>
           <h2 style="font-size: clamp(1.6rem, 2.6vw, 2.2rem)">{copy.crossH}</h2>
           <p class="lead">{copy.crossP}</p>
         </div>

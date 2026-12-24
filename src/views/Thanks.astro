@@ -37,7 +37,7 @@ const copy = {
 const ui = { nl: copy.nl, en: copy.en };
 ---
 <Base lang={lang} title={copy.title} description={copy.lead} noindex>
-  <PageHead label="tools" title={copy.h1} lead={copy.lead} />
+  <PageHead title={copy.h1} lead={copy.lead} />
   <section class="wrap section thanks" data-thanks data-labels={JSON.stringify(ui)}>
     <p class="muted" data-state="loading">{copy.loading}</p>
     <div data-state="ready" hidden class="stack" style="--gap: 20px">

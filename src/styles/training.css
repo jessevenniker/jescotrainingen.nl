@@ -38,7 +38,7 @@
 .tp .practical .specs { width: 100%; max-width: 34rem; }
 .tp .faq-section { padding-bottom: var(--section); }
 
-.tp .crosslink { display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: center; justify-content: space-between; padding: clamp(28px, 4vw, 40px); border: 1px solid var(--ink); }
+.tp .crosslink { display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: center; justify-content: space-between; padding: clamp(28px, 4vw, 40px); background: var(--paper-2); border-radius: 24px; }
 .tp .crosslink > div { flex: 1 1 420px; min-width: 0; }
 
 .tp .prompt { margin: 0; padding: 20px 22px; background: var(--white); border: 1px solid var(--rule); border-left: 3px solid var(--green); font-family: var(--mono); font-size: 0.875rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -48,5 +48,9 @@
 .tp .promo-video__player { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--paper-2); border: 1px solid var(--rule); }
 
 .tp .tp-photo { margin: 0 auto; padding-bottom: var(--section); display: flex; flex-direction: column; gap: 12px; }
-.tp .tp-photo img { display: block; width: 100%; height: auto; border-radius: 8px; }
-.tp .tp-photo figcaption { font-size: 0.9rem; font-style: italic; line-height: 1.55; color: var(--muted); }
+.tp .tp-photo img { display: block; width: 100%; height: auto; border-radius: 24px; }
+.tp .tp-photo figcaption { font-size: 1rem; line-height: 1.55; color: var(--muted); }
+
+.tp .topics { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 26px; }
+.tp .topics a { font-size: 1.4rem; font-weight: 600; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.tp .topics p { margin-top: 6px; color: var(--ink-2); }

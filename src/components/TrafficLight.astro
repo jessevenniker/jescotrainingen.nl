@@ -1,0 +1,50 @@
+---
+// Stoplicht: wat mag er in een AI-tool? Voorbeelden, geen beleid.
+import type { Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = {
+  nl: {
+    h: 'Mag dit in een AI-tool?',
+    p: 'Zo’n stoplicht maken jullie in de training met eigen voorbeelden. Dit is een begin. Jullie eigen beleid gaat altijd voor.',
+    items: [
+      ['Groen', 'Kan meestal', 'Een openbare tekst herschrijven, ideeën voor een agenda, een formule in Excel.'],
+      ['Oranje', 'Eerst nadenken', 'Een intern stuk of een verslag. Haal namen weg en kijk of het in deze tool mag.'],
+      ['Rood', 'Niet doen', 'Gegevens over gezondheid, een personeelsdossier, wachtwoorden of een vertrouwelijk contract.'],
+    ],
+  },
+  en: {
+    h: 'Can this go into an AI tool?',
+    p: 'You make a traffic light like this in the training, with your own examples. This is a start. Your own policy always comes first.',
+    items: [
+      ['Green', 'Usually fine', 'Rewriting a public text, ideas for an agenda, an Excel formula.'],
+      ['Amber', 'Think first', 'An internal document or minutes. Take out names and check whether this tool is allowed.'],
+      ['Red', 'Don’t', 'Health data, a personnel file, passwords or a confidential contract.'],
+    ],
+  },
+}[lang];
+---
+<section class="vloer">
+  <div class="mat">
+    <h2>{c.h}</h2>
+    <p class="mat__p">{c.p}</p>
+    <ul>
+      {c.items.map(([kleur, kort, tekst], i) => (
+        <li>
+          <span class={`lamp lamp--${i}`} aria-hidden="true"></span>
+          <div><strong>{kleur}: {kort.toLowerCase()}</strong><p>{tekst}</p></div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .mat { text-align: left; }
+  .mat__p { margin-top: 14px; max-width: 60ch; color: var(--ink-2); }
+  ul { list-style: none; margin: 30px 0 0; padding: 0; display: flex; flex-direction: column; gap: 22px; }
+  li { display: flex; gap: 22px; align-items: flex-start; }
+  li p { color: var(--ink-2); }
+  strong { font-size: 1.25rem; font-weight: 600; }
+  .lamp { flex: 0 0 44px; height: 44px; border-radius: 50%; }
+  .lamp--0 { background: #4f9a3d; } .lamp--1 { background: #eda23a; } .lamp--2 { background: #cf4631; }
+</style>

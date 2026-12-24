@@ -37,12 +37,12 @@ const title = lang === 'nl' ? 'Teamscan: waar staat je team met AI?' : 'Team sca
     background: var(--scan-bg); color: #eaf0e6; border-radius: 8px; overflow: hidden;
     font-family: var(--sans);
   }
-  .scan__bar { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: var(--night-2); border-bottom: 1px solid #24402f; font-family: var(--mono); font-size: 0.8125rem; }
+  .scan__bar { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: var(--night-2); border-bottom: 1px solid #4d6842; font-family: var(--mono); font-size: 0.8125rem; }
   .scan__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); }
   .scan__status { color: var(--on-dark-3); }
   .scan__progress { margin-left: auto; color: var(--on-dark-3); }
   .scan__segments { display: flex; gap: 4px; padding: 0 16px 10px; background: var(--night-2); }
-  .scan__segments span { flex: 1 1 0; height: 3px; border-radius: 2px; background: #2c4c39; transition: background-color .3s; }
+  .scan__segments span { flex: 1 1 0; height: 3px; border-radius: 2px; background: #4d6842; transition: background-color .3s; }
   .scan__segments span.is-done { background: var(--lime); }
   .scan__log { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 18px 18px 14px; scroll-behavior: smooth; }
   .scan__msg { align-self: flex-start; max-width: 92%; display: flex; flex-direction: column; gap: 5px; }
@@ -53,10 +53,10 @@ const title = lang === 'nl' ? 'Teamscan: waar staat je team met AI?' : 'Team sca
   .scan__options { display: flex; flex-direction: column; gap: 6px; }
   .scan__option {
     display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; border-radius: 8px;
-    border: 1px solid #2c4c39; background: var(--night-2); color: #eaf0e6; font: inherit; font-size: 0.95rem; text-align: left; cursor: pointer;
+    border: 1px solid #4d6842; background: var(--night-2); color: #eaf0e6; font: inherit; font-size: 0.95rem; text-align: left; cursor: pointer;
     transition: border-color .15s, background-color .15s;
   }
-  .scan__option:hover { border-color: var(--lime); background: #173426; }
+  .scan__option:hover { border-color: var(--lime); background: #3a552d; }
   .scan__option:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
   .scan__key { font-family: var(--mono); font-size: 0.75rem; color: var(--lime); width: 14px; }
   .scan__result { display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 10px; border: 1px solid var(--lime); background: var(--night-2); }
@@ -64,11 +64,11 @@ const title = lang === 'nl' ? 'Teamscan: waar staat je team met AI?' : 'Team sca
   .scan__result p { font-size: 0.95rem; line-height: 1.5; color: #cfdacf; }
   .scan__actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .scan__actions .btn { min-height: 44px; font-size: 0.95rem; padding: 0 16px; }
-  .scan__ghost { min-height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid #2c4c39; background: transparent; color: #eaf0e6; font: inherit; font-size: 0.875rem; cursor: pointer; }
+  .scan__ghost { min-height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid #4d6842; background: transparent; color: #eaf0e6; font: inherit; font-size: 0.875rem; cursor: pointer; }
   .scan__ghost:hover { border-color: var(--lime); }
   .scan__note { font-size: 0.8125rem; color: var(--on-dark-3); }
   .scan__note a { color: #eaf0e6; }
-  .scan__foot { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-top: 1px solid #24402f; font-family: var(--mono); font-size: 0.8125rem; color: var(--on-dark-3); }
+  .scan__foot { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-top: 1px solid #4d6842; font-family: var(--mono); font-size: 0.8125rem; color: var(--on-dark-3); }
   .scan__caret { color: var(--lime); }
   .scan__noscript { font-size: 0.95rem; }
   .scan__noscript a { color: var(--lime); }

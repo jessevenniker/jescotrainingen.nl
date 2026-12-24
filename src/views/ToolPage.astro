@@ -64,7 +64,7 @@ const schema = [
 ];
 ---
 <Base lang={lang} title={copy.title} description={copy.description} schema={schema}>
-  <PageHead label={copy.label} title={copy.h1} lead={copy.lead} />
+  <PageHead title={copy.h1} lead={copy.lead} />
   <section class="wrap section tool">
     <div class="tool__main">
       {tool === 'compass' ? <Adoptiekompas lang={lang} /> : <Weekmeter lang={lang} />}

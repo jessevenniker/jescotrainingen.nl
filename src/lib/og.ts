@@ -9,12 +9,28 @@ export interface OgCard { key: string; lang: Lang; kicker: string; title: string
 type Copy = { kicker: string; title: string };
 const cards: Partial<Record<RouteKey, Record<Lang, Copy>>> = {
   home: {
-    nl: { kicker: 'AI-training voor teams', title: 'Iedereen in je team gebruikt AI. Ieder op zijn eigen manier.' },
-    en: { kicker: 'AI training for teams', title: 'Everyone on your team uses AI. Each in their own way.' },
+    nl: { kicker: 'AI-training voor teams', title: 'Zet je team bij elkaar en praat over AI.' },
+    en: { kicker: 'AI training for teams', title: 'Get your team together and talk about AI.' },
   },
   training: {
     nl: { kicker: 'de training', title: 'Een dagdeel over hoe AI denkt én hoe mensen denken.' },
     en: { kicker: 'the training', title: 'A half-day on how AI thinks and how people think.' },
+  },
+  copilot: {
+    nl: { kicker: 'training', title: 'Copilot-training voor je team, met je eigen werk.' },
+    en: { kicker: 'training', title: 'Copilot training for your team, on your own work.' },
+  },
+  literacy: {
+    nl: { kicker: 'training', title: 'AI-geletterdheid en de AI Act, in gewone taal.' },
+    en: { kicker: 'training', title: 'AI literacy and the AI Act in plain language.' },
+  },
+  workgroup: {
+    nl: { kicker: 'werksessie', title: 'Start je AI-werkgroep, met AI-beleid op één A4.' },
+    en: { kicker: 'working session', title: 'Start your AI working group, with a one-page policy.' },
+  },
+  council: {
+    nl: { kicker: 'training', title: 'AI voor de ondernemingsraad: stel de goede vragen.' },
+    en: { kicker: 'training', title: 'AI for the works council: ask the right questions.' },
   },
   masterclass: {
     nl: { kicker: 'masterclass', title: 'Effectief vergaderen: psychologie, praktijk en AI.' },
@@ -81,7 +97,7 @@ export async function allOgCards(): Promise<OgCard[]> {
     list.push({
       key: ogKey(`${path('knowledge', lang)}${a.id}/`),
       lang,
-      kicker: `${lang === 'nl' ? 'kennisbank' : 'insights'} · ${a.data.cluster}`,
+      kicker: `${lang === 'nl' ? 'kennisbank' : 'insights'}: ${a.data.cluster}`,
       title: a.data.title,
     });
   }

@@ -112,7 +112,7 @@ const schema = [
 ];
 ---
 <Base lang={lang} title={copy.title} description={copy.description} schema={schema}>
-  <PageHead label={copy.label} title={copy.h1} lead={copy.lead} />
+  <PageHead title={copy.h1} lead={copy.lead} />
 
   <section class="wrap section stack" style="--gap: 28px">
     <div class="row" style="--gap: 8px 32px; align-items: baseline; justify-content: space-between">
@@ -126,7 +126,7 @@ const schema = [
             <span class="label">{t.tag}</span>
             <h3>{t.title}</h3>
             <p>{t.text}</p>
-            <span class="toolcard__open">{copy.open} →</span>
+            <span class="toolcard__open">{copy.open}</span>
           </a>
         </li>
       ))}

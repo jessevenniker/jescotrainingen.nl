@@ -1,6 +1,5 @@
 ---
-import '@fontsource-variable/instrument-sans';
-import '@fontsource-variable/jetbrains-mono';
+import '@fontsource-variable/familjen-grotesk';
 import '../styles/global.css';
 import Analytics from '@vercel/analytics/astro';
 import Header from '../components/Header.astro';
@@ -18,8 +17,10 @@ interface Props {
   schema?: Record<string, unknown>[];
   ogType?: 'website' | 'article';
   noindex?: boolean;
+  /** Zonder de standaard header en footer: de pagina brengt zijn eigen navigatie mee. */
+  bare?: boolean;
 }
-const { lang, title, description, schema = [], ogType = 'website', noindex = false } = Astro.props;
+const { lang, title, description, schema = [], ogType = 'website', noindex = false, bare = false } = Astro.props;
 const s = t(lang);
 const pathname = Astro.url.pathname;
 const canonical = new URL(pathname, site.url).href;
@@ -37,6 +38,10 @@ const organization = {
   email: site.email,
   logo: `${site.url}/logo.svg`,
   founder: { '@id': `${site.url}/#jesse` },
+  description: lang === 'nl'
+    ? 'Trainingen op locatie over werken met AI: Copilot, AI-geletterdheid, AI-werkgroepen en AI voor de ondernemingsraad.'
+    : 'In-house training on working with AI: Copilot, AI literacy, AI working groups and AI for works councils.',
+  areaServed: { '@type': 'Country', name: 'NL' },
   knowsLanguage: ['nl', 'en'],
   ...(site.kvk ? { identifier: { '@type': 'PropertyValue', propertyID: 'KvK', value: site.kvk } } : {}),
 };
@@ -49,11 +54,10 @@ const person = {
   sameAs: [site.trainerLinkedIn],
   jobTitle: lang === 'nl' ? 'Trainer AI en gedrag' : 'Trainer, AI and behaviour',
   worksFor: { '@id': `${site.url}/#organization` },
-  // Student aan de HAN (afstuderen 2027), dus 'affiliation' en nog geen 'alumniOf'.
+  // Student aan de HAN (afstuderen 2027), dus 'affiliation' en nog geen 'alumniOf'. Wollongong was een uitwisseling.
   affiliation: { '@type': 'CollegeOrUniversity', name: 'HAN University of Applied Sciences', url: 'https://www.han.nl/' },
-  alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Wollongong', url: 'https://www.uow.edu.au/' },
   knowsAbout: [
-    'Generative AI', 'Prompting', 'Technology adoption', 'Applied psychology', 'Team learning',
+    'Generative AI', 'Microsoft Copilot', 'AI literacy', 'Prompting', 'Technology adoption', 'Applied psychology', 'Team learning',
     'Behaviour change', 'Motivational interviewing', 'Solution-focused coaching', 'Learning design', 'App development',
   ],
   knowsLanguage: ['nl', 'en'],
@@ -71,7 +75,7 @@ const person = {
     {alternates && alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={new URL(a.path, site.url).href} />)}
     {alternates && <link rel="alternate" hreflang="x-default" href={new URL(alternates[0].path, site.url).href} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#183126" />
+    <meta name="theme-color" content="#2d4422" />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content={ogLocale[lang]} />
@@ -90,13 +94,13 @@ const person = {
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
     {schema.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
   </head>
-  <body>
+  <body class={bare ? 'v3' : undefined}>
     <a class="skip-link" href="#main">{s.skip}</a>
-    <Header lang={lang} />
+    {!bare && <Header lang={lang} />}
     <main id="main">
       <slot />
     </main>
-    <Footer lang={lang} />
+    {!bare && <Footer lang={lang} />}
     <Analytics />
   </body>
 </html>

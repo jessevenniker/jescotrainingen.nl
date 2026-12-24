@@ -12,7 +12,7 @@ const { lang } = Astro.props;
 const copy = {
   nl: {
     title: 'Jesse Venniker, trainer AI en gedrag | Jesco Trainingen',
-    description: 'Jesse Venniker is trainer en oprichter van Jesco Trainingen en vierdejaars student Toegepaste Psychologie aan de HAN. Hij helpt teams om AI echt te gaan gebruiken.',
+    description: 'Jesse Venniker geeft AI-trainingen aan teams en studeert Toegepaste Psychologie aan de HAN. Lees over zijn achtergrond en hoe hij werkt.',
     label: 'over de trainer',
     h1: 'Jesse Venniker',
     role: 'Trainer en oprichter van Jesco Trainingen',
@@ -31,11 +31,11 @@ const copy = {
     ],
     research: 'Bekijk het onderzoek',
     facts: [
-      ['opleiding', 'Toegepaste Psychologie, HAN · afstuderen 2027'],
+      ['opleiding', 'Toegepaste Psychologie, HAN, afstuderen in 2027'],
       ['internationaal', 'uitwisseling University of Wollongong, Australië'],
       ['bestuur', 'voorzitter opleidingscommissie HAN, 2024–2025'],
       ['traint in', 'Nederlands en Engels'],
-      ['eerste trainingen', 'juni 2026, gemiddeld een 9,3'],
+      ['beoordeling', 'gemiddeld een 9,3 van 30 deelnemers'],
       ['bedrijf', 'Jesco Innovation B.V.'],
     ],
     alt: 'Portret van Jesse Venniker tijdens een training, voor een whiteboard en een scherm',
@@ -43,7 +43,7 @@ const copy = {
   },
   en: {
     title: 'Jesse Venniker, trainer in AI and behaviour | Jesco Trainingen',
-    description: 'Jesse Venniker is the trainer and founder of Jesco Trainingen and a final-year Applied Psychology student at HAN University of Applied Sciences. He helps teams actually start using AI.',
+    description: 'Jesse Venniker trains teams in working with AI and studies Applied Psychology at HAN University. Read about his background and how he works.',
     label: 'about the trainer',
     h1: 'Jesse Venniker',
     role: 'Trainer and founder of Jesco Trainingen',
@@ -62,11 +62,11 @@ const copy = {
     ],
     research: 'See the research',
     facts: [
-      ['education', 'Applied Psychology, HAN · graduating 2027'],
+      ['education', 'Applied Psychology, HAN, graduating in 2027'],
       ['international', 'exchange at University of Wollongong, Australia'],
       ['governance', 'chair of programme committee, HAN, 2024–2025'],
       ['trains in', 'English and Dutch'],
-      ['first sessions', 'June 2026, average score 9.3'],
+      ['rating', '9.3 out of 10, from 30 participants'],
       ['company', 'Jesco Innovation B.V.'],
     ],
     alt: 'Portrait of Jesse Venniker during a session, in front of a whiteboard and a screen',
@@ -94,7 +94,6 @@ const schema = [
 <Base lang={lang} title={copy.title} description={copy.description} schema={schema}>
   <section class="wrap trainer">
     <div class="trainer__text stack" style="--gap: 24px">
-      <span class="label accent-text">{copy.label}</span>
       <h1>{copy.h1}</h1>
       <p class="trainer__role">{copy.role}</p>
       {copy.body.map((p) => <p class="lead">{p}</p>)}

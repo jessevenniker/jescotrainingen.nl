@@ -12,3 +12,9 @@ dist/
 
 # Tijdelijke bestanden van het werkbladscript
 .werkbladen-tmp/
+
+# LinkedIn-outreach (persoonsgegevens, niet in git)
+linkedin/
+
+# Interne plannen en ontwerpvoorstellen, met foto's van deelnemers (niet in de openbare repo)
+voorstellen/

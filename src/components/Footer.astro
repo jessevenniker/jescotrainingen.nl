@@ -8,13 +8,19 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t(lang);
 const pages: { key: RouteKey; label: string }[] = [
-  { key: 'training', label: s.nav.training },
-  { key: 'masterclass', label: s.nav.masterclass },
   { key: 'tools', label: s.nav.tools },
   { key: 'experiences', label: s.nav.experiences },
   { key: 'knowledge', label: s.nav.knowledge },
   { key: 'trainer', label: s.nav.trainer },
   { key: 'contact', label: s.nav.contact },
+];
+const trainings: { key: RouteKey; label: string }[] = [
+  { key: 'training', label: lang === 'nl' ? 'AI in je werk' : 'AI at work' },
+  { key: 'copilot', label: s.nav.copilot },
+  { key: 'literacy', label: s.nav.literacy },
+  { key: 'workgroup', label: s.nav.workgroup },
+  { key: 'council', label: s.nav.council },
+  { key: 'masterclass', label: s.nav.masterclass },
 ];
 const year = new Date().getFullYear();
 ---
@@ -24,6 +30,10 @@ const year = new Date().getFullYear();
       <a href={path('home', lang)} class="brand"><Logo size={32} /><span>Jesco Trainingen</span></a>
       <p class="muted">{s.footer.tagline}</p>
     </div>
+    <nav aria-label={s.nav.training} class="site-footer__col">
+      <span class="label">{s.nav.training}</span>
+      {trainings.map((p) => <a href={path(p.key, lang)}>{p.label}</a>)}
+    </nav>
     <nav aria-label={s.footer.pages} class="site-footer__col">
       <span class="label">{s.footer.pages}</span>
       {pages.map((p) => <a href={path(p.key, lang)}>{p.label}</a>)}
@@ -33,12 +43,12 @@ const year = new Date().getFullYear();
       <a href={`mailto:${site.email}`}>{site.email}</a>
       <a href={path('privacy', lang)}>{s.footer.privacy}</a>
       <span class="muted">
-        <a href={path('home', 'nl')} hreflang="nl" lang="nl">Nederlands</a> · <a href={path('home', 'en')} hreflang="en" lang="en">English</a>
+        <a href={path('home', 'nl')} hreflang="nl" lang="nl">Nederlands</a>, <a href={path('home', 'en')} hreflang="en" lang="en">English</a>
       </span>
     </div>
   </div>
   <div class="wrap site-footer__legal">
-    <span>{s.footer.partOf}{site.kvk && <> · {s.footer.kvk} {site.kvk}</>}</span>
+    <span>{s.footer.partOf}{site.kvk && <>, {s.footer.kvk} {site.kvk}</>}</span>
     <span>© {year}</span>
   </div>
 </footer>

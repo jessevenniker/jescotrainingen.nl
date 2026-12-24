@@ -1,4 +1,5 @@
-// Evaluaties van de eerste twee trainingen (masterclasses Effectief vergaderen met een AI-deel, juni 2026).
+// Evaluaties van drie trainingen: twee masterclasses Effectief vergaderen met een AI-deel (juni 2026)
+// en een Copilot-training die Jesse vanuit zijn stage gaf (december 2026). Noem die laatste organisatie niet bij naam.
 // Citaten staan er letterlijk in; alleen spelling en interpunctie zijn licht gecorrigeerd.
 
 export type Bi = { nl: string; en: string };
@@ -27,10 +28,22 @@ export const runs = [
     scores: { overall: 9.2, fit: 9.2, adapt: 9.2 },
     note: null as Bi | null,
   },
+  {
+    id: 'run-3',
+    org: { nl: 'Zorgorganisatie, Copilot-training', en: 'Care organisation, Copilot training' },
+    month: { nl: 'december 2026', en: 'December 2026' },
+    n: 9,
+    scores: { overall: 9.4, fit: 9.6, adapt: 9.6 },
+    note: { nl: 'gegeven vanuit de stage van Jesse', en: 'given during Jesse’s internship' } as Bi | null,
+  },
 ] as const;
 
-export const totalRaters = runs.reduce((a, r) => a + r.n, 0); // 21
-export const average = 9.3; // gemiddelde score "trainer algemeen" over beide trainingen
+export const totalRaters = runs.reduce((a, r) => a + r.n, 0); // 30
+export const average = 9.3; // "trainer algemeen" over alle deelnemers: (8 × 9,4 + 13 × 9,2 + 9 × 9,4) / 30 = 9,31
+
+/** Alleen de twee masterclasses vergaderen, voor de masterclasspagina. */
+export const masterclassRuns = runs.slice(0, 2);
+export const masterclassRaters = masterclassRuns.reduce((a, r) => a + r.n, 0); // 21
 
 /** "Wat typeerde Jesse het meest?" Training 2, 13 respondenten, meerdere antwoorden mogelijk. */
 export const traits = {

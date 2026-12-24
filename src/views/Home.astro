@@ -1,0 +1,295 @@
+---
+// Homepage "het lokaal" (december 2026), voor / en /en/.
+// Elke tekst staat er twee keer in: L("Nederlands", "English"). Pas je de ene aan, pas dan ook de andere aan.
+// Alleen foto's waar Jesse zelf op staat; geen deelnemers.
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import TeamScan from '../components/TeamScan.astro';
+import ClientLogos from '../components/ClientLogos.astro';
+import { path, type Lang, type RouteKey } from '../i18n';
+import { site } from '../data/site';
+import { average, strengths, totalRaters } from '../data/reviews';
+import lokaal from '../assets/images/jesse-lokaal.jpg';
+import uitleg from '../assets/images/jesse-uitleg.jpg';
+import staand from '../assets/images/jesse-staand.jpg';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = (nl: string, en: string) => (lang === 'en' ? en : nl);
+const num = (n: number) => n.toLocaleString(L('nl-NL', 'en-GB'));
+const price = L('Vanaf €1.250 excl. btw per groep', 'From €1,250 excl. VAT per group');
+
+const latest = (await getCollection('kennisbank', (e) => e.data.lang === lang && !e.data.draft))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+
+const title = L('AI-training op locatie voor teams | Jesco Trainingen', 'In-house AI training for teams | Jesco Trainingen');
+const description = L(
+  'AI-training op locatie voor je team, je werkgroep of je ondernemingsraad. Oefenen met Copilot of ChatGPT in eigen werk en samen afspraken maken. Vanaf €1.250.',
+  'In-house AI training for your team, working group or works council. Practise with Copilot or ChatGPT on your own work and agree on how you use it. From €1,250.',
+);
+
+const situations: { q: string; h: string; p: string; items: string[]; key: RouteKey; link: string }[] = [
+  {
+    q: L('Iedereen gebruikt AI op een eigen manier.', 'Everyone uses AI in their own way.'),
+    h: L('AI in je werk', 'AI at work'),
+    p: L('De basis voor een heel team. Hoe AI aan een antwoord komt, wanneer je het vertrouwt en wat jullie met elkaar afspreken.', 'The basics for a whole team. How AI arrives at an answer, when to trust it and what you agree on together.'),
+    items: [L('Een dagdeel, 8 tot 16 mensen', 'Half a day, 8 to 16 people'), L('Oefenen met taken uit jullie eigen week', 'Practise with tasks from your own week'), L('Een eerste versie van jullie AI-afspraken', 'A first version of your AI agreements')],
+    key: 'training', link: L('Bekijk de training AI in je werk', 'See the AI at work training'),
+  },
+  {
+    q: L('We hebben Copilot, maar weinig mensen gebruiken het.', 'We have Copilot, but few people use it.'),
+    h: L('Copilot op de werkvloer', 'Copilot at work'),
+    p: L('We beginnen bij jullie werkdag: een lange mailwisseling, een lastig antwoord, een overleg en het verslag. Met de gratis of de betaalde versie.', 'We start with your working day: a long email thread, a difficult reply, a meeting and the minutes. On the free or the paid version.'),
+    items: [L('Betere vragen stellen en antwoorden controleren', 'Ask better questions and check the answers'), L('Persoonlijke instructies, notebooks en agents', 'Personal instructions, notebooks and agents'), L('Een stoplicht voor wat er wel en niet in mag', 'A traffic light for what can and can’t go in')],
+    key: 'copilot', link: L('Bekijk de Copilot-training', 'See the Copilot training'),
+  },
+  {
+    q: L('We moeten iets met de AI Act.', 'We need to do something about the AI Act.'),
+    h: L('AI-geletterdheid', 'AI literacy'),
+    p: L('De wet vraagt dat je maatregelen neemt om de AI-kennis van je mensen te ondersteunen. Een certificaat is niet nodig. Zelf bijhouden wat je doet, kan wel.', 'The law asks you to take measures that support your people’s knowledge of AI. You don’t need a certificate. You can keep your own record of what you do.'),
+    items: [L('Wat de wet vraagt, in gewone taal', 'What the law asks, in plain language'), L('Vier vragen om mee te beginnen', 'Four questions to start with'), L('Een verslag van één pagina voor je dossier', 'A one-page report for your files')],
+    key: 'literacy', link: L('Lees wat de AI Act vraagt', 'Read what the AI Act asks'),
+  },
+  {
+    q: L('We willen een werkgroep die over AI gaat.', 'We want a working group for AI.'),
+    h: L('Start je AI-werkgroep', 'Start your AI working group'),
+    p: L('Voor de vier tot acht mensen die bij jullie over AI gaan meedenken. Wie beslist, wat mag en wie helpt collega’s?', 'For the four to eight people who will be thinking about AI in your organisation. Who decides, what’s allowed and who helps colleagues?'),
+    items: [L('Overzicht van wat er al gebruikt wordt', 'An overview of what’s already in use'), L('Rollen en een vast overleg', 'Roles and a regular meeting'), L('AI-afspraken op één A4', 'AI agreements on one page')],
+    key: 'workgroup', link: L('Bekijk de zes vragen voor AI-beleid', 'See the six questions for an AI policy'),
+  },
+  {
+    q: L('Onze ondernemingsraad krijgt een AI-plan op tafel.', 'Our works council has an AI plan on the table.'),
+    h: L('AI voor de ondernemingsraad', 'AI for the works council'),
+    p: L('Welke vragen stel je als er een AI-plan ligt? Over werkdruk, over meekijken en over wie er wel en niet mee kan komen.', 'What do you ask when there’s an AI plan? About workload, about monitoring and about who can and can’t keep up.'),
+    items: [L('Hoe AI werkt, zonder jargon', 'How AI works, without jargon'), L('Een lijst met vragen aan de bestuurder', 'A list of questions for management'), L('Oefenen met een plan uit jullie organisatie', 'Practise with a plan from your organisation')],
+    key: 'council', link: L('Bekijk de vragen voor de bestuurder', 'See the questions for management'),
+  },
+];
+
+const slider = [
+  L('Handig en snel, tot er iets verzonnens tussen zit. In de training zoeken we uit bij welke taken dat kwaad kan.', 'Quick and easy, until something made up slips in. In the training we work out for which tasks that does harm.'),
+  L('Je kijkt wel, maar niet altijd. De vraag is dan wanneer je controleert, en of je collega hetzelfde doet.', 'You do check, but not always. The question is when you check, and whether your colleague does the same.'),
+  L('Je bent zorgvuldig. Alles nakijken kost wel tijd. In de training bepalen we samen wat echt gecontroleerd moet worden.', 'You’re careful. Checking everything does take time. In the training we decide together what really needs checking.'),
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site.url}/#website`,
+    url: site.url, name: site.name, inLanguage: ['nl-NL', 'en'], publisher: { '@id': `${site.url}/#organization` },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'ItemList', name: L('Trainingen', 'Training'),
+    itemListElement: situations.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.h, url: new URL(path(s.key, lang), site.url).href })),
+  },
+];
+---
+<Base lang={lang} title={title} description={description} schema={schema}>
+  <div class="hero">
+    <div class="wrap hero__kop">
+      <h1>{L('Zet je team bij elkaar en praat over AI.', 'Get your team together and talk about AI.')}</h1>
+      <div>
+        <p>{L('Ik kom langs met een training van een dagdeel. Jullie oefenen met eigen werk en maken samen afspraken over wat wel en niet mag.', 'I come to your office for a half-day training. You practise on your own work and agree together on what is and isn’t allowed.')}</p>
+        <a class="btn btn--lime" href="#gesprek">{L('Plan een gesprek', 'Plan a conversation')}</a>
+      </div>
+    </div>
+    <div class="hero__foto">
+      <Image src={lokaal} alt={L('Jesse Venniker in een groene trainingsruimte, naast een scherm met de vraag: één inzicht dat jij morgen toepast?', 'Jesse Venniker in a green training room, next to a screen that asks in Dutch: one insight you will use tomorrow?')} widths={[640, 1000, 1495]} sizes="100vw" loading="eager" fetchpriority="high" />
+    </div>
+  </div>
+
+  <section class="wrap section" aria-labelledby="herken">
+    <h2 id="herken">{L('Wat herken je?', 'What sounds familiar?')}</h2>
+    <div class="vraag">
+      <div role="radiogroup" aria-labelledby="herken" class="vraag__keuzes">
+        {situations.map((s, i) => (
+          <label><input type="radio" name="situatie" value={i} checked={i === 0} />{s.q}</label>
+        ))}
+      </div>
+      <div class="ant" aria-live="polite">
+        {situations.map((s, i) => (
+          <div data-antwoord hidden={i !== 0}>
+            <h3>{s.h}</h3>
+            <p>{s.p}</p>
+            <ul>{s.items.map((t) => <li>{t}</li>)}</ul>
+            <a href={path(s.key, lang)}>{s.link}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="vloer">
+    <div class="mat schuif">
+      <h2 id="schuif">{L('Hoe kritisch kijk jij naar wat AI voor je maakt?', 'How critically do you look at what AI makes for you?')}</h2>
+      <output for="cijfer" id="cijfer-uit">5</output>
+      <input id="cijfer" type="range" min="1" max="10" value="5" aria-labelledby="schuif" />
+      <div class="schuif__uiteinden"><span>{L('Ik neem het over', 'I copy it as it is')}</span><span>{L('Ik controleer alles', 'I check everything')}</span></div>
+      <p id="cijfer-tekst" data-teksten={JSON.stringify(slider)}>{slider[1]}</p>
+    </div>
+  </section>
+
+  <section class="wrap section twee">
+    <h2>{L('Copilot in je werkdag, bij een zorgorganisatie', 'Copilot in your working day, at a care organisation')}</h2>
+    <div class="tekst">
+      <p>{L('Voor negen stafmedewerkers gaf ik vanuit mijn stage een training over Microsoft Copilot. De verschillen in de groep waren groot, dus begonnen we bij hun eigen werk: mail, overleg en verslagen. In anderhalf uur oefenden we met betere vragen stellen, antwoorden controleren en bepalen wat je wel en niet in Copilot zet.', 'During my internship I gave nine office staff a training on Microsoft Copilot. Levels in the group varied a lot, so we started with their own work: email, meetings and minutes. In an hour and a half we practised asking better questions, checking answers and deciding what does and doesn’t go into Copilot.')}</p>
+      <p>{L('Alle negen snappen nu beter waarom ze AI-antwoorden moeten controleren, en alle negen gingen weg met een concreet voornemen.', 'All nine now better understand why they need to check AI answers, and all nine left with a concrete plan.')}</p>
+      <p><a href={path('copilot', lang)}>{L('Vier Copilot-vragen om zelf te proberen', 'Four Copilot prompts to try yourself')}</a></p>
+    </div>
+  </section>
+
+  <section class="wrap citaat">
+    <div>
+      <blockquote>{L(`“${strengths[0].nl}”`, `“${strengths[0].en}”`)}</blockquote>
+      <p class="citaat__wie">{L('Deelnemer, YouMeet Curaçao, juni 2026', 'Participant, YouMeet Curaçao, June 2026')}</p>
+      <p>{L(`${totalRaters} deelnemers van drie trainingen gaven me gemiddeld een ${num(average)} als trainer.`, `${totalRaters} participants from three sessions gave me an average of ${num(average)} out of 10 as a trainer.`)} <a href={path('experiences', lang)}>{L('Lees de ervaringen', 'Read the reviews')}</a></p>
+      <div class="citaat__logos"><ClientLogos lang={lang} /></div>
+    </div>
+    <Image src={uitleg} alt={L('Jesse legt iets uit voor een whiteboard', 'Jesse explaining something at a whiteboard')} widths={[400, 650]} sizes="(max-width: 820px) calc(100vw - 48px), 460px" />
+  </section>
+
+  <section class="ik">
+    <div class="wrap ik__in">
+      <Image src={staand} alt="Jesse Venniker" widths={[400, 710]} sizes="(max-width: 820px) 330px, 460px" />
+      <div class="ik__tekst">
+        <h2>{L('Ik ben Jesse.', 'I’m Jesse.')}</h2>
+        <p>{L('Ik studeer Toegepaste Psychologie aan de HAN en bouw met Jesco Innovation apps en e-learning. Daardoor ken ik AI van de technische kant, maar ik vind het interessanter wat mensen ermee doen.', 'I study Applied Psychology at HAN University and build apps and e-learning with Jesco Innovation. So I know the technical side of AI, but I find what people do with it more interesting.')}</p>
+        <p>{L('Waarom neemt de een alles over en haakt de ander na één fout af? Daar gaat het in mijn trainingen over. Ik geef ze zelf, in het Nederlands of in het Engels.', 'Why does one person copy everything while another gives up after a single mistake? That’s what my training is about. I give every session myself, in Dutch or English.')}</p>
+        <p><a href={path('trainer', lang)}>{L('Meer over mij', 'More about me')}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section twee">
+    <div>
+      <h2>{L('Lees eerst iets', 'Read something first')}</h2>
+      <p class="lees__p">{L('In de kennisbank leg ik uit wat onderzoek zegt over AI op het werk.', 'In Insights I explain what research says about AI at work.')}</p>
+      <p class="lees__p"><a href={path('knowledge', lang)}>{L('Alle artikelen', 'All articles')}</a></p>
+    </div>
+    <ul class="lees">
+      {latest.map((a) => (
+        <li><a href={`${path('knowledge', lang)}${a.id}/`}>{a.data.title}</a><p>{a.data.description}</p></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="scanblok">
+    <div class="wrap section twee scanblok__in">
+      <div>
+        <h2>{L('Waar staat jouw team?', 'Where does your team stand?')}</h2>
+        <p class="lees__p">{L('Vijf vragen, één minuut. Je ziet meteen een uitslag en je hoeft geen gegevens achter te laten.', 'Five questions, one minute. You see a result right away and you don’t have to leave any details.')}</p>
+      </div>
+      <TeamScan lang={lang} />
+    </div>
+  </section>
+
+  <section class="dark" id="gesprek">
+    <div class="wrap section twee twee--eind">
+      <div>
+        <h2>{L('Mail me. Dan kijken we samen of het past.', 'Email me and we’ll see together if it fits.')}</h2>
+        <p class="eind__p">{L('Een eerste gesprek duurt ongeveer drie kwartier. Past een training niet, dan zeg ik dat ook.', 'A first conversation takes about 45 minutes. If a training isn’t a fit, I’ll tell you.')}</p>
+        <a class="btn btn--lime" href={`mailto:${site.email}`}>{L('Mail Jesse', 'Email Jesse')}</a>
+        <p class="eind__mail">{site.email}</p>
+      </div>
+      <dl>
+        <dt>{L('Duur', 'Length')}</dt><dd>{L('2 à 3 uur', '2 to 3 hours')}</dd>
+        <dt>{L('Groep', 'Group')}</dt><dd>{L('8 tot 16 mensen', '8 to 16 people')}</dd>
+        <dt>{L('Waar', 'Where')}</dt><dd>{L('Bij jullie op locatie, in heel Nederland', 'At your office, anywhere in the Netherlands')}</dd>
+        <dt>{L('Taal', 'Language')}</dt><dd>{L('Nederlands of Engels', 'English or Dutch')}</dd>
+        <dt>{L('Prijs', 'Price')}</dt><dd>{price}</dd>
+        <dt>{L('Erbij', 'Includes')}</dt><dd>{L('Intake, een korte meting na vier weken en een verslag', 'Intake, a short check-in after four weeks and a report')}</dd>
+      </dl>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const antwoorden = [...document.querySelectorAll<HTMLElement>('[data-antwoord]')];
+  const keuzes = [...document.querySelectorAll<HTMLInputElement>('input[name="situatie"]')];
+  const toon = () => {
+    const i = keuzes.findIndex((k) => k.checked);
+    antwoorden.forEach((a, n) => { a.hidden = n !== i; });
+  };
+  keuzes.forEach((k) => k.addEventListener('change', toon));
+  toon(); // de browser kan na 'terug' een andere keuze hebben onthouden
+
+  const schuif = document.querySelector<HTMLInputElement>('#cijfer')!;
+  const uit = document.querySelector<HTMLOutputElement>('#cijfer-uit')!;
+  const tekst = document.querySelector<HTMLElement>('#cijfer-tekst')!;
+  const teksten: string[] = JSON.parse(tekst.dataset.teksten!);
+  const zet = () => {
+    const v = Number(schuif.value);
+    uit.value = schuif.value;
+    tekst.textContent = teksten[v <= 3 ? 0 : v <= 7 ? 1 : 2];
+  };
+  schuif.addEventListener('input', zet);
+  zet();
+</script>
+
+<style>
+  .hero { margin-top: -1px; background: var(--forest); color: var(--on-dark); }
+  .hero__kop { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 32px 56px; align-items: end; padding-block: clamp(28px, 4vw, 48px) 34px; }
+  .hero h1 { font-size: clamp(2.6rem, 6.3vw, 5.1rem); text-wrap: balance; }
+  .hero__kop p { margin-bottom: 22px; font-size: 1.25rem; line-height: 1.5; color: var(--on-dark-2); }
+  .hero__foto { position: relative; }
+  .hero__foto img { display: block; width: 100%; height: min(54vw, 640px); object-fit: cover; object-position: 50% 12%; }
+  .hero__foto::before { content: ''; position: absolute; inset: -1px 0 auto; height: 15%; background: linear-gradient(var(--forest), transparent); }
+
+  .vraag { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 28px 64px; margin-top: 36px; align-items: start; }
+  .vraag label { display: block; position: relative; padding: 17px 22px; border-radius: 16px; font-size: clamp(1.25rem, 2.2vw, 1.65rem); font-weight: 500; line-height: 1.25; cursor: pointer; }
+  .vraag label:hover { background: var(--paper-2); }
+  .vraag input { position: absolute; opacity: 0; }
+  .vraag label:has(:checked) { background: var(--forest); color: var(--on-dark); }
+  .vraag label:has(:focus-visible) { outline: 3px solid var(--lime); outline-offset: 2px; }
+  .ant { background: var(--paper-2); border-radius: 24px; padding: clamp(26px, 3vw, 38px); min-height: 23.5rem; font-size: 1.125rem; line-height: 1.55; }
+  .ant h3 { font-size: 1.95rem; margin-bottom: 14px; }
+  .ant ul { margin: 16px 0 20px; padding-left: 1.15em; }
+  .ant li + li { margin-top: 5px; }
+  .ant a { font-weight: 600; }
+
+  .schuif { text-align: center; }
+  .schuif h2 { font-size: clamp(1.75rem, 3.6vw, 2.75rem); text-wrap: balance; }
+  .schuif output { display: block; margin: 20px 0 6px; font-size: 6.5rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .schuif input { width: 100%; height: 34px; accent-color: var(--forest); cursor: pointer; }
+  .schuif__uiteinden { display: flex; justify-content: space-between; gap: 16px; }
+  .schuif > p { min-height: 5.2rem; max-width: 60ch; margin: 22px auto 0; font-size: 1.125rem; line-height: 1.55; }
+
+  .twee { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px 72px; align-items: start; }
+  .tekst { display: flex; flex-direction: column; gap: 1.1em; font-size: 1.1875rem; line-height: 1.6; max-width: 42rem; }
+
+  .citaat { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 40px 72px; align-items: center; padding-bottom: var(--section); font-size: 1.125rem; line-height: 1.55; }
+  .citaat > img { width: 100%; height: auto; max-height: 620px; object-fit: cover; object-position: 50% 30%; border-radius: 24px; }
+  .citaat blockquote { margin: 0; font-size: clamp(1.6rem, 2.9vw, 2.4rem); line-height: 1.24; font-weight: 500; text-wrap: pretty; }
+  .citaat__wie { margin: 16px 0 28px; color: var(--muted); }
+  .citaat__logos { margin-top: 36px; }
+
+  .ik { background: var(--lime); padding-top: var(--section); }
+  .ik__in { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 40px 72px; align-items: end; }
+  .ik img { display: block; width: 100%; height: auto; border-radius: 24px 24px 0 0; }
+  .ik__tekst { padding-bottom: var(--section); font-size: 1.25rem; line-height: 1.55; max-width: 58ch; }
+  .ik__tekst p { margin-top: 1em; }
+
+  .lees__p { margin-top: 16px; font-size: 1.1875rem; line-height: 1.55; max-width: 34rem; }
+  .lees { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 30px; }
+  .lees a { font-size: 1.45rem; font-weight: 600; line-height: 1.25; }
+  .lees p { margin-top: 6px; color: var(--ink-2); line-height: 1.55; }
+  a:not(.btn) { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+
+  .scanblok { background: var(--paper-2); }
+  .scanblok :global(.scan) { border-radius: 24px; scroll-margin-top: 24px; }
+
+  .twee--eind { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .eind__p { margin: 20px 0 28px; font-size: 1.25rem; line-height: 1.5; color: var(--on-dark-2); max-width: 46ch; }
+  .eind__mail { margin-top: 14px; color: var(--on-dark-2); }
+  .twee--eind dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 32px; font-size: 1.125rem; }
+  .twee--eind dt { color: var(--on-dark-3); } .twee--eind dd { margin: 0; }
+
+  @media (max-width: 820px) {
+    .hero__kop, .vraag, .twee, .twee--eind, .citaat, .ik__in { grid-template-columns: minmax(0, 1fr); }
+    .hero__foto img { height: 84vw; object-position: 34% 20%; }
+    .ant { min-height: 0; }
+    .ik__tekst { order: -1; padding-bottom: 0; }
+    .ik img { max-width: 330px; }
+  }
+</style>

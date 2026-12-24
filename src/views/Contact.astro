@@ -10,7 +10,7 @@ const { lang } = Astro.props;
 
 const copy = {
   nl: {
-    title: 'Contact | Jesco Trainingen',
+    title: 'Contact en eerste gesprek | Jesco Trainingen',
     description: 'Benieuwd of de AI-training bij je team past? Doe de teamscan of mail direct naar Jesse Venniker.',
     label: 'contact',
     h1: 'Vertel wat er speelt.',
@@ -25,7 +25,7 @@ const copy = {
     company: 'Jesco Trainingen is onderdeel van Jesco Innovation B.V.',
   },
   en: {
-    title: 'Contact | Jesco Trainingen',
+    title: 'Contact and first conversation | Jesco Trainingen',
     description: 'Wondering whether the AI training fits your team? Take the team scan or email Jesse Venniker directly.',
     label: 'contact',
     h1: 'Tell me what’s going on.',
@@ -52,7 +52,7 @@ const schema = [
 ];
 ---
 <Base lang={lang} title={copy.title} description={copy.description} schema={schema}>
-  <PageHead label={copy.label} title={copy.h1} lead={copy.lead} />
+  <PageHead title={copy.h1} lead={copy.lead} />
   <section class="wrap section contact">
     <div class="contact__scan">
       <TeamScan lang={lang} id="teamscan-contact" />
