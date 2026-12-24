@@ -1,0 +1,71 @@
+/**
+ * Overgangen-bibliotheek
+ *
+ * Overgenomen uit digitalsamba/claude-code-video-toolkit (lib/transitions), MIT-licentie,
+ * Copyright (c) 2024 Digital Samba. Aanpassing: lightLeak heeft een 'jesco'-kleur.
+ *
+ * Transitions Library
+ *
+ * Unified API for scene transitions in Remotion videos.
+ * Combines official @remotion/transitions with custom presentations.
+ *
+ * Usage with TransitionSeries:
+ * ```tsx
+ * import { TransitionSeries, linearTiming } from '@remotion/transitions';
+ * import { glitch, rgbSplit, zoomBlur, lightLeak } from './transitions';
+ *
+ * <TransitionSeries>
+ *   <TransitionSeries.Sequence durationInFrames={90}>
+ *     <SceneA />
+ *   </TransitionSeries.Sequence>
+ *   <TransitionSeries.Transition
+ *     presentation={glitch()}
+ *     timing={linearTiming({ durationInFrames: 20 })}
+ *   />
+ *   <TransitionSeries.Sequence durationInFrames={90}>
+ *     <SceneB />
+ *   </TransitionSeries.Sequence>
+ * </TransitionSeries>
+ * ```
+ */
+
+// Custom transitions
+export { glitch } from './presentations/glitch';
+export type { GlitchProps } from './presentations/glitch';
+
+export { rgbSplit } from './presentations/rgb-split';
+export type { RgbSplitProps } from './presentations/rgb-split';
+
+export { zoomBlur } from './presentations/zoom-blur';
+export type { ZoomBlurProps } from './presentations/zoom-blur';
+
+export { lightLeak } from './presentations/light-leak';
+export type { LightLeakProps } from './presentations/light-leak';
+
+export { clockWipe } from './presentations/clock-wipe';
+export type { ClockWipeProps } from './presentations/clock-wipe';
+
+export { pixelate } from './presentations/pixelate';
+export type { PixelateProps } from './presentations/pixelate';
+
+export { checkerboard } from './presentations/checkerboard';
+export type { CheckerboardProps, CheckerboardPattern } from './presentations/checkerboard';
+
+// Official transitions (slide, fade, wipe, flip) and timing functions
+// (linearTiming, springTiming, TransitionSeries) should be imported directly
+// from '@remotion/transitions' in your project — not re-exported from here.
+// This avoids module resolution issues when lib/ is outside node_modules scope.
+//
+// Example:
+//   import { TransitionSeries, linearTiming } from '@remotion/transitions';
+//   import { fade } from '@remotion/transitions/fade';
+//   import { glitch, lightLeak } from './transitions';
+
+// Gallery/showcase components — import directly from './TransitionGallery'
+// in the showcase project. Not re-exported here to avoid pulling in
+// @remotion/transitions at barrel import time.
+// Usage: import { TransitionGallery } from '../../../lib/transitions/TransitionGallery';
+
+// Eigen Jesco-overgang
+export { limeSweep } from './presentations/lime-sweep';
+export type { LimeSweepProps } from './presentations/lime-sweep';

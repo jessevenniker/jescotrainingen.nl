@@ -1,5 +1,6 @@
 import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
 import { clamp, easeInOut, fade, rise } from '../anim';
+import { useL } from '../lang';
 import { Logo } from '../Logo';
 import { c, sans } from '../theme';
 
@@ -54,6 +55,7 @@ const Dot: React.FC<{ frame: number; index: number }> = ({ frame, index }) => {
 
 export const Scene4Team: React.FC = () => {
   const frame = useCurrentFrame();
+  const L = useL();
   const underline = interpolate(frame, [T.url + 8, T.url + 26], [0, 1], { ...clamp, easing: easeInOut });
 
   return (
@@ -67,17 +69,17 @@ export const Scene4Team: React.FC = () => {
       </div>
 
       <div style={{ fontSize: 104, fontWeight: 600, letterSpacing: '-0.03em', lineHeight: 1.05, marginTop: 86 }}>
-        <div style={rise(frame, T.line1, 28)}>Geen hobby van</div>
-        <div style={rise(frame, T.line2, 28)}>een paar mensen.</div>
+        <div style={rise(frame, T.line1, 28)}>{L('Geen hobby van', 'Not a side project for')}</div>
+        <div style={rise(frame, T.line2, 28)}>{L('een paar mensen.', 'a few enthusiasts.')}</div>
       </div>
 
       <div style={{ fontSize: 40, color: c.ink2, marginTop: 46, ...rise(frame, T.sub, 18) }}>
-        Een dagdeel · 8 tot 16 deelnemers · bij jullie op locatie
+        {L('Een dagdeel · 8 tot 16 deelnemers · bij jullie op locatie', 'Half a day · 8 to 16 participants · at your office')}
       </div>
 
       <div style={{ marginTop: 50, ...rise(frame, T.url, 18) }}>
         <span style={{ fontSize: 46, fontWeight: 500, position: 'relative', display: 'inline-block', paddingBottom: 6 }}>
-          jescotrainingen.nl
+          {L('jescotrainingen.nl', 'jescotrainingen.nl/en')}
           <span
             style={{
               position: 'absolute',

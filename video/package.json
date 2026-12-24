@@ -8,7 +8,11 @@
     "render:scene2": "remotion render Scene2 out/scene2-denken.mp4",
     "render:scene3": "remotion render Scene3 out/scene3-prompten.mp4",
     "render:scene4": "remotion render Scene4 out/scene4-team.mp4",
-    "render:video": "remotion render Video out/jesco-ai-workshop.mp4"
+    "render:video": "remotion render Video out/jesco-ai-workshop.mp4",
+    "render:video-en": "remotion render Video-EN out/jesco-ai-workshop-en.mp4",
+    "poster:video-en": "remotion still Video-EN out/jesco-ai-workshop-en-poster.jpg --frame=530",
+    "render:linkedin": "remotion render LinkedInWorkshop out/linkedin-workshop.mp4",
+    "poster:linkedin": "remotion still LinkedInWorkshop out/linkedin-workshop-poster.jpg --frame=444"
   },
   "dependencies": {
     "@remotion/cli": "4.0.539",

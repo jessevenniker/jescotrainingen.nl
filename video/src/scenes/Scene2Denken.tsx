@@ -1,5 +1,6 @@
 import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
 import { clamp, easeInOut, fade, rise } from '../anim';
+import { useL } from '../lang';
 import { c, mono, sans } from '../theme';
 
 // Scène 2: hoe AI denkt (links, technisch) en hoe wij denken (rechts, psychologisch).
@@ -25,27 +26,51 @@ const T = {
   footnote: 318,
 };
 
-const SENTENCE = 'Dit rapport is';
-const CANDIDATES = [
-  { word: 'duidelijk', p: 0.41 },
-  { word: 'helder', p: 0.27 },
-  { word: 'goed', p: 0.18 },
-  { word: 'af', p: 0.06 },
-];
-const MAX_P = CANDIDATES[0].p;
+const TEXT = {
+  nl: {
+    sentence: 'Dit rapport is',
+    words: ['duidelijk', 'helder', 'goed', 'af'],
+    leftLabel: 'hoe AI denkt',
+    leftCaption: 'Het kiest het meest waarschijnlijke woord, niet het ware.',
+    rightLabel: 'hoe wij denken',
+    question: 'Hoeveel vertrouw je het antwoord?',
+    low: 'te weinig¹',
+    mid: 'kritisch',
+    high: 'te veel²',
+    rightCaption: 'Niet meer vertrouwen, maar het juiste.',
+  },
+  en: {
+    sentence: 'This report is',
+    words: ['clear', 'thorough', 'good', 'done'],
+    leftLabel: 'how AI thinks',
+    leftCaption: 'It picks the most likely word, not the true one.',
+    rightLabel: 'how we think',
+    question: 'How much do you trust the answer?',
+    low: 'too little¹',
+    mid: 'critical',
+    high: 'too much²',
+    rightCaption: 'Not more trust, but the right amount.',
+  },
+};
+const P = [0.41, 0.27, 0.18, 0.06];
+const MAX_P = P[0];
 
 const Label: React.FC<{ children: React.ReactNode; color: string; style?: React.CSSProperties }> = ({ children, color, style }) => (
   <div style={{ fontFamily: mono, fontSize: 32, color, ...style }}>{children}</div>
 );
 
 const Left: React.FC<{ frame: number }> = ({ frame }) => {
+  const L = useL();
+  const t = L(TEXT.nl, TEXT.en);
+  const SENTENCE = t.sentence;
+  const CANDIDATES = t.words.map((word, i) => ({ word, p: P[i] }));
   const typed = Math.round(interpolate(frame, [T.typeStart, T.typeEnd], [0, SENTENCE.length], clamp));
   const picked = fade(frame, T.pick, 14);
   const cursorOn = frame >= T.typeStart && frame < T.pick && Math.floor(frame / 8) % 2 === 0;
 
   return (
     <div style={{ padding: '0 77px', color: c.paper }}>
-      <Label color="#9db2a4" style={{ opacity: fade(frame, T.leftLabel) }}>hoe AI denkt</Label>
+      <Label color="#9db2a4" style={{ opacity: fade(frame, T.leftLabel) }}>{t.leftLabel}</Label>
 
       <div style={{ fontSize: 58, margin: '58px 0 46px', minHeight: 70, whiteSpace: 'nowrap' }}>
         {SENTENCE.slice(0, typed)}{' '}
@@ -91,13 +116,15 @@ const Left: React.FC<{ frame: number }> = ({ frame }) => {
       </div>
 
       <div style={{ fontSize: 35, color: '#b7c7bc', marginTop: 62, lineHeight: 1.4, maxWidth: 700, ...rise(frame, T.leftCaption, 16) }}>
-        Het kiest het meest waarschijnlijke woord, niet het ware.
+        {t.leftCaption}
       </div>
     </div>
   );
 };
 
 const Right: React.FC<{ frame: number }> = ({ frame }) => {
+  const L = useL();
+  const t = L(TEXT.nl, TEXT.en);
   const [a0, a1, b0, b1, m0, m1] = T.swing;
   const pos = interpolate(frame, [a0, a1, b0, b1, m0, m1], [50, 86, 86, 14, 14, 50], { ...clamp, easing: easeInOut });
   const line = interpolate(frame, [T.meter, T.meter + 20], [0, 1], { ...clamp, easing: easeInOut });
@@ -114,10 +141,10 @@ const Right: React.FC<{ frame: number }> = ({ frame }) => {
 
   return (
     <div style={{ padding: '0 77px', color: c.ink }}>
-      <Label color={c.muted} style={{ opacity: fade(frame, T.rightLabel) }}>hoe wij denken</Label>
+      <Label color={c.muted} style={{ opacity: fade(frame, T.rightLabel) }}>{t.rightLabel}</Label>
 
       <div style={{ fontSize: 58, lineHeight: 1.15, margin: '58px 0 77px', ...rise(frame, T.question, 20) }}>
-        Hoeveel vertrouw je het antwoord?
+        {t.question}
       </div>
 
       <div style={{ position: 'relative', height: 115 }}>
@@ -138,13 +165,13 @@ const Right: React.FC<{ frame: number }> = ({ frame }) => {
       </div>
 
       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 32, opacity: fade(frame, T.meter + 8, 14) }}>
-        <span style={{ color: labelColor(14, c.ink) }}>te weinig¹</span>
-        <span style={{ color: isCritical ? c.green : c.muted, fontWeight: isCritical ? 600 : 400 }}>kritisch</span>
-        <span style={{ color: labelColor(86, c.ink) }}>te veel²</span>
+        <span style={{ color: labelColor(14, c.ink) }}>{t.low}</span>
+        <span style={{ color: isCritical ? c.green : c.muted, fontWeight: isCritical ? 600 : 400 }}>{t.mid}</span>
+        <span style={{ color: labelColor(86, c.ink) }}>{t.high}</span>
       </div>
 
       <div style={{ fontSize: 35, color: c.ink2, marginTop: 62, lineHeight: 1.4, maxWidth: 700, ...rise(frame, T.rightCaption, 16) }}>
-        Niet meer vertrouwen, maar het juiste.
+        {t.rightCaption}
       </div>
     </div>
   );

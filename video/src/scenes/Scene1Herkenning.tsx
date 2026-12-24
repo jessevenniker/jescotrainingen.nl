@@ -1,5 +1,6 @@
 import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { fade, rise } from '../anim';
+import { useL } from '../lang';
 import { Logo } from '../Logo';
 import { c, sans } from '../theme';
 
@@ -18,9 +19,22 @@ const T = {
   line2: 150,
 };
 
-const QUESTION = 'Hoeveel tijd bespaart AI een team gemiddeld?';
-const PLAIN = 'Teams besparen gemiddeld 11 uur per week,';
-const SOURCE = 'volgens onderzoek van de Universiteit Utrecht (2023).';
+const TEXT = {
+  nl: {
+    question: 'Hoeveel tijd bespaart AI een team gemiddeld?',
+    plain: 'Teams besparen gemiddeld 11 uur per week,',
+    source: 'volgens onderzoek van de Universiteit Utrecht (2023).',
+    line1: 'Klinkt overtuigend.',
+    line2: 'Klopt niet altijd.',
+  },
+  en: {
+    question: 'How much time does AI save a team on average?',
+    plain: 'Teams save an average of 11 hours a week,',
+    source: 'according to research by Utrecht University (2023).',
+    line1: 'Sounds convincing.',
+    line2: 'Isn’t always right.',
+  },
+};
 
 
 const Word: React.FC<{ text: string; index: number; frame: number; last?: boolean }> = ({ text, index, frame, last }) => {
@@ -44,6 +58,9 @@ const ThinkingDots: React.FC<{ frame: number }> = ({ frame }) => {
 export const Scene1Herkenning: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const L = useL();
+  const t = L(TEXT.nl, TEXT.en);
+  const QUESTION = t.question;
 
   const cardIn = spring({ frame: frame - T.card, fps, config: { damping: 200 } });
   const typed = Math.round(
@@ -52,8 +69,8 @@ export const Scene1Herkenning: React.FC = () => {
   const typing = frame >= T.typeStart && frame < T.typeEnd + 8;
   const cursorOn = typing && Math.floor(frame / 8) % 2 === 0;
 
-  const plainWords = PLAIN.split(' ');
-  const sourceWords = SOURCE.split(' ');
+  const plainWords = t.plain.split(' ');
+  const sourceWords = t.source.split(' ');
   const hl = interpolate(frame, T.highlight, [0, 100], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
@@ -106,8 +123,8 @@ export const Scene1Herkenning: React.FC = () => {
       </div>
 
       <div style={{ fontSize: 104, fontWeight: 600, letterSpacing: '-0.03em', lineHeight: 1.05, marginTop: 77 }}>
-        <div style={rise(frame, T.line1, 28)}>Klinkt overtuigend.</div>
-        <div style={{ ...rise(frame, T.line2, 28), color: c.green }}>Klopt niet altijd.</div>
+        <div style={rise(frame, T.line1, 28)}>{t.line1}</div>
+        <div style={{ ...rise(frame, T.line2, 28), color: c.green }}>{t.line2}</div>
       </div>
     </AbsoluteFill>
   );
