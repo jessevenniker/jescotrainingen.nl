@@ -12,6 +12,7 @@ const otherHref = counterpart(current, other);
 
 const items: { key: RouteKey; label: string }[] = [
   { key: 'training', label: s.nav.training },
+  { key: 'guides', label: s.nav.guides },
   { key: 'tools', label: s.nav.tools },
   { key: 'experiences', label: s.nav.experiences },
   { key: 'knowledge', label: s.nav.knowledge },
@@ -83,8 +84,8 @@ const isCurrent = (href: string) => current === href || (href !== path('home', l
   .nav--mobile nav .btn { margin-top: 16px; }
   .nav--mobile nav a:not(.btn):hover { color: var(--green); }
   .nav__lang { font-family: var(--mono); font-size: 0.875rem; }
-  @media (min-width: 1081px) { .nav__lang { display: none; } }
-  @media (max-width: 1080px) {
+  @media (min-width: 1181px) { .nav__lang { display: none; } }
+  @media (max-width: 1180px) {
     .site-header__inner { gap: 12px 20px; }
     .nav--desktop, .header-cta { display: none; }
     .site-header__end { margin-left: auto; }

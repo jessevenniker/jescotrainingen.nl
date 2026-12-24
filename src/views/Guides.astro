@@ -1,0 +1,118 @@
+---
+// Overzicht van de handleidingen.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { path, type Lang } from '../i18n';
+import { site } from '../data/site';
+import { euro } from '../data/werkbladen';
+import { guides, guideKeys, guideProducts } from '../data/guides';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = (nl: string, en: string) => (lang === 'en' ? en : nl);
+const abs = (p: string) => new URL(p, site.url).href;
+const url = abs(path('guides', lang));
+const h1 = L('Handleidingen voor AI op je werk', 'Guides for using AI at work');
+const description = L(
+  'Handleidingen in gewone taal voor Copilot, prompts schrijven, AI-beleid en AI-antwoorden controleren. Gratis te lezen, met voorbeelden om te kopiëren.',
+  'Plain-language guides to Copilot, writing prompts, AI policy and checking AI answers. Free to read, with examples to copy.',
+);
+const anyForSale = guideKeys.some((k) => guideProducts[k]);
+const faq: [string, string][] = lang === 'en'
+  ? [
+      ['Are the guides free?', anyForSale ? 'Everything on these pages is free to read. Some guides also have a longer PDF that you can buy. The price is shown with the guide.' : 'Yes, everything on these pages is free to read. I’m also planning longer PDF guides that you can buy. They aren’t available yet.'],
+      ['Which AI tool are they for?', 'The Copilot guide is about Microsoft Copilot. The other three also work for ChatGPT, Claude and Gemini.'],
+      ['Is a guide enough for AI literacy?', 'Usually not on its own. The European Commission says that just asking people to read instructions may not be enough. Practising and discussing it together helps, for example in a training session.'],
+      ['Can I share a guide with my team?', 'Yes, share the link with whoever you like. You can use the examples and the policy template within your own organisation.'],
+    ]
+  : [
+      ['Zijn de handleidingen gratis?', anyForSale ? 'Alles op deze pagina’s kun je gratis lezen. Bij sommige handleidingen hoort ook een uitgebreide pdf die je kunt kopen. De prijs staat bij de handleiding.' : 'Ja, alles op deze pagina’s kun je gratis lezen. Ik wil er ook uitgebreide pdf’s van maken die je kunt kopen. Die zijn er nu nog niet.'],
+      ['Voor welke AI-tool zijn ze?', 'De Copilot-handleiding gaat over Microsoft Copilot. De andere drie kun je ook gebruiken voor ChatGPT, Claude en Gemini.'],
+      ['Is een handleiding genoeg voor AI-geletterdheid?', 'Meestal niet als je het daarbij laat. De Europese Commissie schrijft dat alleen instructies laten lezen te weinig kan zijn. Samen oefenen en erover praten helpt, bijvoorbeeld in een training.'],
+      ['Mag ik een handleiding delen met mijn team?', 'Ja, stuur de link gerust door. De voorbeelden en het AI-beleid mag je gebruiken binnen je eigen organisatie.'],
+    ];
+
+const schema = [
+  {
+    '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': url, name: h1, description, url, inLanguage: L('nl-NL', 'en'),
+    publisher: { '@id': `${site.url}/#organization` },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: guideKeys.map((k, i) => ({ '@type': 'ListItem', position: i + 1, name: guides[lang][k].h1, url: abs(path(k, lang)) })),
+    },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: L('nl-NL', 'en'),
+    mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: site.name, item: abs(path('home', lang)) },
+      { '@type': 'ListItem', position: 2, name: L('Handleidingen', 'Guides'), item: url },
+    ],
+  },
+];
+---
+<Base lang={lang} title={`${h1} | Jesco Trainingen`} description={description} schema={schema}>
+  <PageHead title={h1} lead={L('Vier handleidingen in gewone taal, met voorbeelden die je meteen kunt kopiëren. Kies waar je nu mee zit.', 'Four guides in plain language, with examples you can copy straight away. Pick the one you need right now.')} />
+
+  <section class="wrap section">
+    <ul class="gidsen">
+      {guideKeys.map((k) => {
+        const g = guides[lang][k];
+        const p = guideProducts[k];
+        return (
+          <li>
+            <h2><a href={path(k, lang)}>{g.h1}</a></h2>
+            <div>
+              <p>{g.teaser}</p>
+              {p && <p class="pdf">{L('Ook als uitgebreide pdf', 'Also as a longer PDF')}, {euro(p.priceCents, lang)} {L('incl. btw', 'incl. VAT')}</p>}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <section class="blad">
+    <div class="wrap section two">
+      <h2>{L('Liever iets om in te vullen?', 'Rather have something to fill in?')}</h2>
+      <div class="text">
+        <p>{L('Er zijn ook werkbladen, voor medewerkers en voor leidinggevenden. Die kun je kopen en meteen downloaden, in het Nederlands en het Engels.', 'There are also worksheets, for employees and for managers. You can buy and download them straight away, in English and Dutch.')}</p>
+        <p><a href={path('tools', lang)}>{L('Bekijk de werkbladen en gratis tools', 'See the worksheets and free tools')}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section two">
+    <h2>{L('Vragen over de handleidingen', 'Questions about the guides')}</h2>
+    <div class="faq">{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap section two">
+      <h2>{L('Oefenen met je team', 'Practise with your team')}</h2>
+      <div class="text">
+        <p>{L('In een training werken jullie met je eigen taken en bespreken jullie wat er wel en niet kan. Ik kom daarvoor bij jullie langs.', 'In a training session your team works on its own tasks and discusses what’s fine and what isn’t. I come to you for that.')}</p>
+        <p><a class="btn btn--lime" href={path('training', lang)}>{L('Bekijk de training', 'See the training')}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .gidsen { list-style: none; margin: 0; padding: 0; }
+  .gidsen li { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 10px 72px; align-items: baseline; padding: 34px 0; border-bottom: 1px solid var(--rule); }
+  .gidsen li:first-child { padding-top: 0; } .gidsen li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .gidsen a { text-decoration-thickness: 2px; text-underline-offset: 0.16em; text-decoration-color: var(--lime); }
+  .gidsen a:hover { color: var(--green); }
+  .gidsen p { font-size: 1.1875rem; line-height: 1.55; color: var(--ink-2); }
+  .gidsen .pdf { margin-top: 10px; color: var(--ink); font-weight: 600; }
+  h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); }
+  .blad { background: var(--lime); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 28px 72px; align-items: start; }
+  .text { display: flex; flex-direction: column; gap: 1.2em; max-width: 42rem; font-size: 1.1875rem; line-height: 1.6; }
+  .blad a { text-underline-offset: 0.22em; }
+  @media (max-width: 820px) { .gidsen li, .two { grid-template-columns: minmax(0, 1fr); } }
+</style>

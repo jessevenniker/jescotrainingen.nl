@@ -1,0 +1,211 @@
+---
+// Eén view voor alle handleidingen. Teksten: src/data/guides.nl.ts en guides.en.ts.
+import { existsSync } from 'node:fs';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { path, type Lang } from '../i18n';
+import { site } from '../data/site';
+import { euro } from '../data/werkbladen';
+import { guides, guideKeys, guideProducts, guideText, published, updated, type GuideKey } from '../data/guides';
+import { guideShopId } from '../data/shop';
+import { ogKeyFor } from '../lib/og';
+
+interface Props { lang: Lang; guide: GuideKey }
+const { lang, guide } = Astro.props;
+const c = guides[lang][guide];
+const L = (nl: string, en: string) => (lang === 'en' ? en : nl);
+const abs = (p: string) => new URL(p, site.url).href;
+const url = abs(path(guide, lang));
+const words = guideText(c).split(/\s+/).length;
+const minutes = Math.max(1, Math.round(words / 200));
+const checked = new Date(updated).toLocaleDateString(L('nl-NL', 'en-GB'), { day: 'numeric', month: 'long', year: 'numeric' });
+
+// Te koop is een handleiding pas als hij in guideProducts staat. Ontbreekt de pdf, dan stopt de build.
+const product = guideProducts[guide];
+for (const f of Object.values(product?.files ?? {})) {
+  if (!existsSync(`private/handleidingen/${f}`)) throw new Error(`Handleiding te koop gezet, maar private/handleidingen/${f} ontbreekt.`);
+}
+if (product && product.priceCents <= 0) throw new Error(`Handleiding ${guide} heeft geen prijs.`);
+const image = abs(`/og/${ogKeyFor(path(guide, lang), lang)}.png`);
+const mail = `mailto:${site.email}?subject=${encodeURIComponent(`${L('Handleiding', 'Guide')}: ${c.name}`)}`;
+
+const schema = [
+  {
+    '@context': 'https://schema.org', '@type': 'Article', '@id': `${url}#article`,
+    headline: c.h1, description: c.description, url, mainEntityOfPage: url, image,
+    datePublished: published, dateModified: updated, inLanguage: L('nl-NL', 'en'), wordCount: words,
+    isAccessibleForFree: true,
+    author: { '@id': `${site.url}/#jesse` }, publisher: { '@id': `${site.url}/#organization` },
+    isPartOf: { '@type': 'CollectionPage', '@id': abs(path('guides', lang)) },
+    citation: c.sources.map(([name, u]) => ({ '@type': 'CreativeWork', name, url: u })),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: L('nl-NL', 'en'),
+    mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: site.name, item: abs(path('home', lang)) },
+      { '@type': 'ListItem', position: 2, name: L('Handleidingen', 'Guides'), item: abs(path('guides', lang)) },
+      { '@type': 'ListItem', position: 3, name: c.name, item: url },
+    ],
+  },
+  ...(product ? [{
+    '@context': 'https://schema.org', '@type': 'Product', name: product.title[lang], description: c.teaser, image, url: `${url}#pdf`,
+    brand: { '@type': 'Brand', name: site.name },
+    offers: { '@type': 'Offer', price: (product.priceCents / 100).toFixed(2), priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: `${url}#pdf` },
+  }] : []),
+];
+const others = guideKeys.filter((k) => k !== guide);
+---
+<Base lang={lang} title={c.title} description={c.description} schema={schema} ogType="article">
+  <PageHead title={c.h1} lead={c.lead} />
+
+  <div class="wrap section grid">
+    <aside>
+      <nav aria-label={L('Op deze pagina', 'On this page')}>
+        <p class="toc__h">{L('Op deze pagina', 'On this page')}</p>
+        <ul>
+          {c.sections.map((s) => <li><a href={`#${s.id}`}>{s.h}</a></li>)}
+          <li><a href="#vragen">{L('Veelgestelde vragen', 'Frequently asked questions')}</a></li>
+        </ul>
+      </nav>
+      <p class="by">
+        {L('Geschreven door', 'Written by')} <a href={path('trainer', lang)}>{site.trainer}</a>, {L('trainer in AI en gedrag', 'trainer in AI and behaviour')}.
+        {L('Gecontroleerd op', 'Checked on')} <time datetime={updated}>{checked}</time>. {L(`Lezen duurt ongeveer ${minutes} minuten.`, `Reading takes about ${minutes} minutes.`)}
+      </p>
+    </aside>
+
+    <article>
+      {c.sections.map((s) => (
+        <section id={s.id}>
+          <h2>{s.h}</h2>
+          {s.blocks.map((b) => {
+            if (b.t === 'p') return <p>{b.v}</p>;
+            if (b.t === 'ul') return <ul>{b.v.map((x) => <li>{x}</li>)}</ul>;
+            if (b.t === 'ol') return <ol>{b.v.map((x) => <li>{x}</li>)}</ol>;
+            if (b.t === 'dl') return <dl>{b.v.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>;
+            if (b.t === 'link') return <p>{b.v} <a href={path(b.to, lang)}>{b.label}</a>.</p>;
+            if (b.t === 'quote') return <div class="vel vel--grijs"><h3>{b.h}</h3><p class="vel__t">{b.v}</p></div>;
+            return (
+              <div class="vel" data-copy>
+                <div class="vel__kop">
+                  <h3>{b.h}</h3>
+                  <button type="button" hidden data-done={L('Gekopieerd', 'Copied')}>{L('Kopieer', 'Copy')}<span class="visually-hidden">: {b.h}</span></button>
+                </div>
+                <p class="vel__t" data-text>{b.v}</p>
+              </div>
+            );
+          })}
+        </section>
+      ))}
+
+      <section id="vragen">
+        <h2>{L('Veelgestelde vragen', 'Frequently asked questions')}</h2>
+        <div class="faq">{c.faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+      </section>
+
+      <section class="sources">
+        <h2>{L('Bronnen', 'Sources')}</h2>
+        <ul>{c.sources.map(([t, u]) => <li><a href={u} rel="noopener">{t}</a></li>)}</ul>
+      </section>
+    </article>
+  </div>
+
+  <section class="vloer" id="pdf">
+    <div class="mat">
+      {product ? (
+        <>
+          <h2>{product.title[lang]}</h2>
+          <p class="mat__p">{L(`Een pdf van ${product.pages} pagina’s, met meer dan er op deze pagina staat:`, `A ${product.pages}-page PDF with more than this page covers:`)}</p>
+          <ul>{product.contents[lang].map((x) => <li>{x}</li>)}</ul>
+          <p class="fout" data-pay-error hidden>{L('Het afrekenen lukte niet. Probeer het later nog eens of mail', 'Checkout didn’t work. Please try again later or email')} <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+          <form method="post" action="/api/checkout/">
+            <input type="hidden" name="bundle" value={guideShopId(guide)} />
+            <input type="hidden" name="lang" value={lang} />
+            <p class="prijs"><strong>{euro(product.priceCents, lang)}</strong> {L('incl. btw', 'incl. VAT')}</p>
+            <button type="submit" class="btn btn--primary">{L('Koop en download direct', 'Buy and download now')}</button>
+          </form>
+          <p class="mat__p">{Object.keys(product.files).length > 1 ? L('Nederlands en Engels.', 'English and Dutch.') : product.files.nl ? L('In het Nederlands.', 'In Dutch.') : L('In het Engels.', 'In English.')} {L('Je factuur komt per mail. Je mag de pdf gebruiken binnen je eigen organisatie.', 'Your invoice arrives by email. You can use the PDF within your own organisation.')}</p>
+        </>
+      ) : (
+        <>
+          <h2>{L('Hiervan komt ook een pdf', 'A PDF version is coming')}</h2>
+          <p class="mat__p">{L('Deze uitleg is gratis en blijft dat. Ik ga er een uitgebreide handleiding van maken die je kunt kopen. Die is er nu nog niet. Mis je iets, of loop je ergens op vast? Mail het me, dan neem ik het mee.', 'This page is free and will stay free. I’m going to turn it into a longer guide that you can buy. It isn’t available yet. Is something missing, or are you stuck? Email me and I’ll take it into account.')}</p>
+          <a class="btn btn--primary" href={mail}>{L('Mail Jesse', 'Email Jesse')}</a>
+        </>
+      )}
+    </div>
+  </section>
+
+  <section class="wrap section two">
+    <h2>{L('Andere handleidingen', 'Other guides')}</h2>
+    <ul class="links">
+      {others.map((k) => <li><a href={path(k, lang)}>{guides[lang][k].h1}</a></li>)}
+      <li><a href={path('training', lang)}>{L('Liever samen oefenen? Bekijk de training', 'Rather practise together? See the training')}</a></li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .grid { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 46rem); gap: 40px clamp(40px, 7vw, 104px); align-items: start; }
+  aside { position: sticky; top: 28px; font-size: 1rem; line-height: 1.45; }
+  aside ul { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  aside a { text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+  .toc__h { font-weight: 600; }
+  .by { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--rule); color: var(--ink-2); }
+  article { display: flex; flex-direction: column; gap: clamp(52px, 7vw, 80px); font-size: 1.1875rem; line-height: 1.6; }
+  article section { display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 24px; }
+  article a { color: var(--green); text-underline-offset: 0.2em; }
+  h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); }
+  article ul, article ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 12px; }
+  article li::marker { color: var(--green); font-weight: 600; }
+  article dl { margin: 0; display: flex; flex-direction: column; gap: 22px; }
+  dt { font-weight: 600; } dd { margin: 4px 0 0; color: var(--ink-2); }
+  .vel { background: var(--paper-2); border-radius: 4px 20px 20px 20px; padding: 22px 26px 26px; }
+  .vel--grijs { background: transparent; border: 1px solid var(--rule); }
+  .vel h3 { font-size: 1.125rem; }
+  .vel__kop { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px; }
+  .vel__t { margin-top: 8px; white-space: pre-line; font-size: 1.0625rem; line-height: 1.6; overflow-wrap: anywhere; }
+  .vel button { flex-shrink: 0; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--forest); background: #fff; color: var(--forest); font: 600 0.9375rem/1 var(--sans); cursor: pointer; }
+  .vel button:hover { background: var(--forest); color: #fff; }
+  .sources { font-size: 1rem; } .sources h2 { font-size: 1.25rem; }
+  .mat__p { margin: 16px 0 26px; max-width: 60ch; font-size: 1.125rem; line-height: 1.6; color: var(--ink-2); }
+  .mat ul { margin: 0 0 28px; padding-left: 1.2em; font-size: 1.125rem; line-height: 1.6; }
+  .mat form { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+  .prijs strong { font-size: 1.8rem; font-weight: 600; }
+  .fout { margin-bottom: 20px; padding: 14px 18px; background: var(--lime); border-radius: 12px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 32px 72px; align-items: start; }
+  .links { list-style: none; margin: 0; padding: 0; font-size: clamp(1.25rem, 2vw, 1.6rem); font-weight: 500; display: flex; flex-direction: column; gap: 14px; }
+  .links a { text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+  @media (max-width: 900px) {
+    .grid, .two { grid-template-columns: minmax(0, 1fr); }
+    aside { position: static; }
+    .vel { padding: 16px 20px 22px; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-copy]').forEach((box) => {
+    const button = box.querySelector('button');
+    const text = box.querySelector('[data-text]')?.textContent ?? '';
+    if (!button || !navigator.clipboard) return;
+    const label = button.innerHTML;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = button.dataset.done ?? '';
+        setTimeout(() => (button.innerHTML = label), 2000);
+      } catch {
+        // Kopiëren geblokkeerd: selecteer de tekst, dan kan het met de hand.
+        const target = box.querySelector('[data-text]');
+        if (target) getSelection()?.selectAllChildren(target);
+      }
+    });
+  });
+  if (new URLSearchParams(location.search).get('betaling') === 'fout') {
+    document.querySelector<HTMLElement>('[data-pay-error]')?.removeAttribute('hidden');
+  }
+</script>

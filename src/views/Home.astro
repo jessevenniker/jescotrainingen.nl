@@ -165,7 +165,8 @@ const schema = [
     <div>
       <h2>{L('Lees eerst iets', 'Read something first')}</h2>
       <p class="lees__p">{L('In de kennisbank leg ik uit wat onderzoek zegt over AI op het werk.', 'In Insights I explain what research says about AI at work.')}</p>
-      <p class="lees__p"><a href={path('knowledge', lang)}>{L('Alle artikelen', 'All articles')}</a></p>
+      <p class="lees__p">{L('Wil je meteen aan de slag, dan zijn er gratis handleidingen met voorbeelden om te kopiëren.', 'If you want to get started right away, there are free guides with examples to copy.')}</p>
+      <p class="lees__p"><a href={path('knowledge', lang)}>{L('Alle artikelen', 'All articles')}</a><br /><a href={path('guides', lang)}>{L('Alle handleidingen', 'All guides')}</a></p>
     </div>
     <ul class="lees">
       {latest.map((a) => (

@@ -52,6 +52,26 @@ const cards: Partial<Record<RouteKey, Record<Lang, Copy>>> = {
     nl: { kicker: 'tool', title: 'Weekmeter: houd je energie bij.' },
     en: { kicker: 'tool', title: 'Weekly check: keep track of your energy.' },
   },
+  guides: {
+    nl: { kicker: 'handleidingen', title: 'Handleidingen voor AI op je werk.' },
+    en: { kicker: 'guides', title: 'Guides for using AI at work.' },
+  },
+  guideCopilot: {
+    nl: { kicker: 'handleiding', title: 'Microsoft Copilot op je werk: zo begin je.' },
+    en: { kicker: 'guide', title: 'Microsoft Copilot at work: how to start.' },
+  },
+  guidePrompts: {
+    nl: { kicker: 'handleiding', title: 'Een goede prompt schrijven, met zes voorbeelden.' },
+    en: { kicker: 'guide', title: 'How to write a good prompt, with six examples.' },
+  },
+  guidePolicy: {
+    nl: { kicker: 'handleiding', title: 'AI-beleid op één A4, met een voorbeeld om te kopiëren.' },
+    en: { kicker: 'guide', title: 'A one-page AI policy, with a template to copy.' },
+  },
+  guideCheck: {
+    nl: { kicker: 'handleiding', title: 'AI-antwoorden controleren in vijf stappen.' },
+    en: { kicker: 'guide', title: 'How to check AI answers in five steps.' },
+  },
   knowledge: {
     nl: { kicker: 'kennisbank', title: 'Onderzoek en artikelen over AI op het werk.' },
     en: { kicker: 'insights', title: 'Research and articles on AI at work.' },

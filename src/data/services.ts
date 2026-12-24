@@ -211,7 +211,7 @@ export const services: Record<ServiceKey, Record<Lang, ServiceCopy>> = {
   workgroup: {
     nl: {
       name: 'Een AI-werkgroep starten',
-      title: 'AI-werkgroep starten en AI-beleid maken | Jesco Trainingen',
+      title: 'AI-werkgroep starten met je team | Jesco Trainingen',
       description: 'Een AI-werkgroep of AI-commissie opzetten? Zes vragen voor je AI-beleid op één A4, en een werksessie waarin je groep rollen en afspraken vastlegt.',
       h1: 'Start je AI-werkgroep',
       lead: 'Voor de vier tot acht mensen die bij jullie over AI gaan meedenken. In één sessie leggen jullie vast wie beslist, wat mag en wie collega’s helpt.',
@@ -251,7 +251,7 @@ export const services: Record<ServiceKey, Record<Lang, ServiceCopy>> = {
     },
     en: {
       name: 'Starting an AI working group',
-      title: 'Start an AI working group and AI policy | Jesco Trainingen',
+      title: 'Start an AI working group | Jesco Trainingen',
       description: 'Setting up an AI working group or committee? Six questions for a one-page AI policy, and a working session where your group agrees on roles and rules.',
       h1: 'Start your AI working group',
       lead: 'For the four to eight people who will be thinking about AI in your organisation. In one session you agree who decides, what’s allowed and who helps colleagues.',

@@ -7,6 +7,7 @@ import TrafficLight from '../components/TrafficLight.astro';
 import { path, type Lang } from '../i18n';
 import { site } from '../data/site';
 import { services, serviceKeys, type ServiceKey } from '../data/services';
+import { guides } from '../data/guides';
 import foto from '../assets/images/jesse-uitleg.jpg';
 
 interface Props { lang: Lang; service: ServiceKey }
@@ -39,6 +40,9 @@ const schema = [
     ],
   },
 ];
+// De gratis handleiding die bij deze training past.
+const guideFor = { copilot: 'guideCopilot', literacy: 'guideCheck', workgroup: 'guidePolicy', council: 'guidePolicy' } as const;
+const guide = guideFor[service];
 const others = serviceKeys.filter((k) => k !== service);
 ---
 <Base lang={lang} title={c.title} description={c.description} schema={schema}>
@@ -64,6 +68,7 @@ const others = serviceKeys.filter((k) => k !== service);
           </div>
         ))}
       </dl>
+      <p class="core__guide">{L('Wil je eerst zelf aan de slag? Lees de gratis handleiding', 'Want to try it yourself first? Read the free guide')} <a href={path(guide, lang)}>{guides[lang][guide].h1}</a>.</p>
     </div>
   </section>
 
@@ -136,6 +141,7 @@ const others = serviceKeys.filter((k) => k !== service);
   .core dt { font-size: 1.5rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
   .core dd { margin: 0; font-size: 1.125rem; line-height: 1.55; max-width: 42rem; }
   .core blockquote { margin: 14px 0 0; padding: 20px 24px; background: #fff; border-radius: 4px 20px 20px 20px; }
+  .core__guide { margin-top: 44px; font-size: 1.125rem; }
   .do { margin: 28px 0 0; padding-left: 1.15em; display: flex; flex-direction: column; gap: 14px; font-size: 1.1875rem; line-height: 1.5; max-width: 38rem; }
   .do li::marker { color: var(--green); }
   .new { margin-top: 28px; padding: 20px 24px; background: var(--lime); border-radius: 16px; max-width: 38rem; }

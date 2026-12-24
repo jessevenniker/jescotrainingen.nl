@@ -43,6 +43,8 @@ Three questions that help:
 - **What happens if it's wrong?** The bigger the consequences, the more checking you need.
 - **Do I know enough about this myself?** AI is at its best when it helps with work you could judge on your own.
 
+Want to apply this to an answer? The guide [how to check AI answers in five steps](/en/guides/checking-ai-answers/) shows what to look for.
+
 ## Make it a team conversation
 
 You can't fix trust in AI with a manual. It's shaped in conversation: what went well, what went wrong, what do you watch out for? Teams learn best when people feel safe sharing doubts and mistakes (Edmondson, 1999), and that applies here too. Whoever dares to say "I don't trust it" or "I just copied it without checking" helps the whole team move forward.

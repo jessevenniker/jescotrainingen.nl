@@ -2,7 +2,13 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
+import { existsSync, readdirSync } from 'node:fs';
 import { alternatesFor } from './src/i18n/routes.mjs';
+
+// De betaalde pdf's gaan mee met de serverfunctie, maar staan nooit in de openbare map.
+const paidFiles = ['private/werkbladen', 'private/handleidingen']
+  .filter((dir) => existsSync(dir))
+  .flatMap((dir) => readdirSync(dir).filter((f) => f.endsWith('.pdf')).map((f) => `./${dir}/${f}`));
 
 const site = 'https://jescotrainingen.nl';
 
@@ -11,12 +17,7 @@ export default defineConfig({
   trailingSlash: 'always',
   // Alles blijft statisch; alleen /api/* draait als serverfunctie (Stripe-betaling en downloads).
   adapter: vercel({
-    includeFiles: [
-      './private/werkbladen/jesco-werkbladen-medewerkers.pdf',
-      './private/werkbladen/jesco-werkbladen-leidinggevenden.pdf',
-      './private/werkbladen/jesco-worksheets-employees.pdf',
-      './private/werkbladen/jesco-worksheets-managers.pdf',
-    ],
+    includeFiles: paidFiles,
   }),
   compressHTML: true,
   build: { format: 'directory' },

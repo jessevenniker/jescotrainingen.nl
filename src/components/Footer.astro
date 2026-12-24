@@ -8,6 +8,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t(lang);
 const pages: { key: RouteKey; label: string }[] = [
+  { key: 'guides', label: s.nav.guides },
   { key: 'tools', label: s.nav.tools },
   { key: 'experiences', label: s.nav.experiences },
   { key: 'knowledge', label: s.nav.knowledge },

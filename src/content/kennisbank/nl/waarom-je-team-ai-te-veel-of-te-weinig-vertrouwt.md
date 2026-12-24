@@ -43,6 +43,8 @@ Drie vragen die helpen:
 - **Wat gebeurt er als het fout is?** Hoe groter de gevolgen, hoe meer controle nodig is.
 - **Weet ik zelf genoeg van dit onderwerp?** AI is het sterkst als hulp bij werk dat je zelf ook zou kunnen beoordelen.
 
+Wil je dit op een antwoord toepassen? In de handleiding [AI-antwoorden controleren in vijf stappen](/handleidingen/ai-antwoorden-controleren/) staat waar je op let.
+
 ## Maak er een teamgesprek van
 
 Vertrouwen in AI los je niet op met een handleiding. Het ontstaat in gesprekken: wat ging goed, wat ging mis, waar let je op? Teams leren het best als mensen zich veilig voelen om twijfels en fouten te delen (Edmondson, 1999). Dat geldt hier net zo goed. Wie durft te zeggen "ik vertrouw het niet" of "ik heb het klakkeloos overgenomen", helpt het hele team verder.

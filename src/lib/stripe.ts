@@ -1,7 +1,8 @@
-// Kleine Stripe-koppeling zonder SDK: alleen wat de werkbladverkoop nodig heeft.
+// Kleine Stripe-koppeling zonder SDK: alleen wat de verkoop van werkbladen en handleidingen nodig heeft.
 // Draait uitsluitend op de server (in /api/*). De geheime sleutel komt nooit in de browser.
 
-import { bundles, type BundleId } from '../data/werkbladen';
+import { shopItem, type ShopItem } from '../data/shop';
+import { path } from '../i18n';
 
 const API = 'https://api.stripe.com/v1';
 
@@ -29,19 +30,11 @@ async function stripe(path: string, init?: { method?: string; body?: URLSearchPa
   return json;
 }
 
-export function isBundle(id: unknown): id is BundleId {
-  return bundles.some((b) => b.id === id);
-}
-
-export function priceIdFor(id: BundleId): string | undefined {
-  const bundle = bundles.find((b) => b.id === id)!;
-  return env(bundle.stripePriceEnv);
-}
-
-/** Maakt een Stripe Checkout-sessie voor één bundel en geeft de betaal-URL terug. */
-export async function createCheckout(opts: { bundle: BundleId; lang: 'nl' | 'en'; origin: string }) {
-  let price = priceIdFor(opts.bundle);
-  if (!price) throw new Error(`Geen Stripe-prijs ingesteld voor ${opts.bundle}`);
+/** Maakt een Stripe Checkout-sessie voor één product en geeft de betaal-URL terug. */
+export async function createCheckout(opts: { item: ShopItem; lang: 'nl' | 'en'; origin: string }) {
+  const { item } = opts;
+  let price = env(item.stripePriceEnv);
+  if (!price) throw new Error(`Geen Stripe-prijs ingesteld voor ${item.id}`);
   // Een product-ID (prod_…) mag ook: dan gebruiken we de standaardprijs van dat product.
   if (price.startsWith('prod_')) {
     const product = await stripe(`/products/${encodeURIComponent(price)}`);
@@ -49,8 +42,9 @@ export async function createCheckout(opts: { bundle: BundleId; lang: 'nl' | 'en'
     if (!def) throw new Error(`Product ${price} heeft geen standaardprijs`);
     price = def as string;
   }
-  const thanks = opts.lang === 'nl' ? '/tools/bedankt/' : '/en/tools/thank-you/';
-  const back = opts.lang === 'nl' ? `/tools/#${opts.bundle}` : `/en/tools/#${opts.bundle}`;
+  const thanks = path('toolThanks', opts.lang);
+  const back = `${path(item.back.route, opts.lang)}#${item.back.anchor}`;
+  const both = item.files.length > 1;
 
   const p = new URLSearchParams();
   p.set('mode', 'payment');
@@ -59,7 +53,7 @@ export async function createCheckout(opts: { bundle: BundleId; lang: 'nl' | 'en'
   p.set('success_url', `${opts.origin}${thanks}?session_id={CHECKOUT_SESSION_ID}`);
   p.set('cancel_url', `${opts.origin}${back}`);
   p.set('locale', opts.lang);
-  p.set('metadata[bundle]', opts.bundle);
+  p.set('metadata[bundle]', item.id);
   p.set('metadata[lang]', opts.lang);
   // Factuur per mail, en bedrijven kunnen hun btw-nummer invullen.
   p.set('invoice_creation[enabled]', 'true');
@@ -72,15 +66,15 @@ export async function createCheckout(opts: { bundle: BundleId; lang: 'nl' | 'en'
     p.set(
       'custom_text[terms_of_service_acceptance][message]',
       opts.lang === 'nl'
-        ? 'Ik ga akkoord met de algemene voorwaarden en wil de werkbladen direct ontvangen. Ik weet dat mijn herroepingsrecht daarmee vervalt.'
-        : 'I agree to the terms and conditions and want to receive the worksheets straight away. I understand that this means I lose my right of withdrawal.',
+        ? 'Ik ga akkoord met de algemene voorwaarden en wil de bestanden direct ontvangen. Ik weet dat mijn herroepingsrecht daarmee vervalt.'
+        : 'I agree to the terms and conditions and want to receive the files straight away. I understand that this means I lose my right of withdrawal.',
     );
   }
   p.set(
     'custom_text[submit][message]',
     opts.lang === 'nl'
-      ? 'Na betaling kun je de werkbladen direct downloaden, in het Nederlands en het Engels.'
-      : 'After payment you can download the worksheets straight away, in English and Dutch.',
+      ? `Na betaling kun je de pdf’s direct downloaden${both ? ', in het Nederlands en het Engels' : ''}.`
+      : `After payment you can download the PDFs straight away${both ? ', in English and Dutch' : ''}.`,
   );
 
   const session = await stripe('/checkout/sessions', { method: 'POST', body: p });
@@ -90,14 +84,14 @@ export async function createCheckout(opts: { bundle: BundleId; lang: 'nl' | 'en'
 /** Hoe lang een downloadlink na betaling werkt. */
 const MAX_AGE_DAYS = 30;
 
-/** Controleert of een sessie betaald is, en voor welke bundel. Geeft null bij twijfel. */
-export async function paidBundle(sessionId: string): Promise<{ bundle: BundleId; lang: 'nl' | 'en'; email?: string } | null> {
+/** Controleert of een sessie betaald is, en voor welk product. Geeft null bij twijfel. */
+export async function paidItem(sessionId: string): Promise<{ item: ShopItem; lang: 'nl' | 'en'; email?: string } | null> {
   if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sessionId)) return null;
   const s = await stripe(`/checkout/sessions/${encodeURIComponent(sessionId)}`);
   if (s.payment_status !== 'paid') return null;
   const ageDays = (Date.now() / 1000 - s.created) / 86400;
   if (ageDays > MAX_AGE_DAYS) return null;
-  const bundle = s.metadata?.bundle;
-  if (!isBundle(bundle)) return null;
-  return { bundle, lang: s.metadata?.lang === 'en' ? 'en' : 'nl', email: s.customer_details?.email ?? undefined };
+  const item = shopItem(s.metadata?.bundle);
+  if (!item) return null;
+  return { item, lang: s.metadata?.lang === 'en' ? 'en' : 'nl', email: s.customer_details?.email ?? undefined };
 }

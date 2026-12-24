@@ -75,6 +75,7 @@ const schema = [
   <nav class="wrap jump" aria-label={copy.label}>
     <a href="#artikelen">{copy.jumpArticles} <span class="label">{articles.length}</span></a>
     <a href={`#${anchor}`}>{copy.jumpResearch} <span class="label">{list.length}</span></a>
+    <a href={path('guides', lang)}>{lang === 'nl' ? 'Handleidingen' : 'Guides'}</a>
   </nav>
   <section class="wrap section kb" id="artikelen">
     {featured && (

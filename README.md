@@ -51,6 +51,16 @@ De werkbladen worden verkocht op `/tools/` in twee bundels. Na betaling via Stri
 
 De prijzen op de site staan in `src/data/werkbladen.ts`; houd ze gelijk aan Stripe.
 
+## Handleidingen
+
+De handleidingen staan op `/handleidingen/` en `/en/guides/`. De teksten staan in `src/data/guides.nl.ts` en `src/data/guides.en.ts`. Controleer bij een wijziging de bronnen en pas `updated` aan in `src/data/guides.ts`.
+
+**Een handleiding als pdf verkopen:**
+1. Zet de repo op privé. In een openbare repo kan iedereen de pdf gratis downloaden.
+2. Zet de pdf in `private/handleidingen/`.
+3. Maak in Stripe een product met een eenmalige prijs, inclusief btw. Zet het prijs- of product-ID in Vercel, bijvoorbeeld als `STRIPE_PRICE_GIDS_COPILOT`.
+4. Vul de handleiding in bij `guideProducts` in `src/data/guides.ts`. De koopknop, prijs, productgegevens voor Google en download werken dan vanzelf.
+
 ## Wekelijks artikel (automatisch)
 
 Elke maandag rond 09:00 schrijft een geplande Claude-taak (*Jesco Trainingen: wekelijks kennisbankartikel*) een nieuw artikel in het Nederlands en Engels.
