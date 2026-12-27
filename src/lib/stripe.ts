@@ -3,6 +3,7 @@
 
 import { shopItem, type ShopItem } from '../data/shop';
 import { path } from '../i18n';
+import { site } from '../data/site';
 
 const API = 'https://api.stripe.com/v1';
 
@@ -54,6 +55,12 @@ export async function createCheckout(opts: { item: ShopItem; lang: 'nl' | 'en'; 
   p.set('success_url', `${opts.origin}${thanks}?session_id={CHECKOUT_SESSION_ID}`);
   p.set('cancel_url', `${opts.origin}${back}`);
   p.set('locale', opts.lang);
+  // Het Stripe-account wordt gedeeld met een andere winkel en toont anders die naam boven de betaalpagina.
+  p.set('branding_settings[display_name]', site.name);
+  p.set('branding_settings[icon][type]', 'url');
+  p.set('branding_settings[icon][url]', `${site.url}/icoon-betaalpagina.png`);
+  p.set('branding_settings[background_color]', '#2d4422');
+  p.set('branding_settings[button_color]', '#3f6a30');
   p.set('metadata[bundle]', item.id);
   p.set('metadata[lang]', opts.lang);
   // Factuur per mail, en bedrijven kunnen hun btw-nummer invullen.
