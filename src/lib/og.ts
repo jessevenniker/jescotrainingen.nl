@@ -32,6 +32,10 @@ const cards: Partial<Record<RouteKey, Record<Lang, Copy>>> = {
     nl: { kicker: 'training', title: 'AI voor de ondernemingsraad: stel de goede vragen.' },
     en: { kicker: 'training', title: 'AI for the works council: ask the right questions.' },
   },
+  seniors: {
+    nl: { kicker: 'workshops', title: 'AI, internet en je telefoon, rustig uitgelegd.' },
+    en: { kicker: 'workshops', title: 'AI, the internet and your phone, calmly explained.' },
+  },
   masterclass: {
     nl: { kicker: 'masterclass', title: 'Effectief vergaderen: psychologie, praktijk en AI.' },
     en: { kicker: 'masterclass', title: 'Effective meetings: psychology, practice and AI.' },

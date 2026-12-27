@@ -3,7 +3,7 @@
 // Juridische feiten: gecontroleerd op 24 december 2026, zie `sources` per pagina.
 import type { Lang, RouteKey } from '../i18n';
 
-export type ServiceKey = Extract<RouteKey, 'copilot' | 'literacy' | 'workgroup' | 'council'>;
+export type ServiceKey = Extract<RouteKey, 'copilot' | 'literacy' | 'workgroup' | 'council' | 'seniors'>;
 export interface ServiceCopy {
   name: string;
   title: string;
@@ -26,14 +26,20 @@ export interface ServiceCopy {
   isNew?: string;
   faq: [string, string][];
   sources?: [string, string][];
+  /** Wanneer de bronnen zijn nagekeken, als dat niet 24 december 2026 was. */
+  checked?: string;
 }
 
 const act = 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX%3A32026R1744';
 const actEn = 'https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32026R1744';
 const faqEu = 'https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers';
+const cbsOnline = 'https://www.cbs.nl/nl-nl/longread/rapportages/2026/digitalisering-en-kenniseconomie-2025/4-ict-gebruik-personen';
+const cbsAi = 'https://www.cbs.nl/nl-nl/nieuws/2026/49/meer-mensen-gebruiken-ai-ook-populariteit-slimme-apparaten-gegroeid';
+const seniorWeb = 'https://www.rodi.nl/heemskerk/nieuws/509430/senioren-willen-leren-omgaan-met-ai-niet-bang-maken-maar-wegwijs-maken';
+const welkom = 'https://www.ouderenfonds.nl/activiteiten/welkom-online/';
 const wor = 'https://wetten.overheid.nl/BWBR0002747/';
 
-export const serviceKeys: ServiceKey[] = ['copilot', 'literacy', 'workgroup', 'council'];
+export const serviceKeys: ServiceKey[] = ['copilot', 'literacy', 'workgroup', 'council', 'seniors'];
 
 export const services: Record<ServiceKey, Record<Lang, ServiceCopy>> = {
   copilot: {
@@ -371,6 +377,102 @@ export const services: Record<ServiceKey, Record<Lang, ServiceCopy>> = {
         ['Can management join?', 'Yes, for example for the last hour. Then you can put your questions on the table right away. The first part usually works better with just the council.'],
       ],
       sources: [['Dutch Works Councils Act, Articles 18, 22, 25 and 27 (in Dutch)', wor]],
+    },
+  },
+  seniors: {
+    nl: {
+      name: 'AI en internet voor senioren',
+      title: 'Workshop AI en internet voor senioren | Jesco Trainingen',
+      description: 'Workshops voor ouderen over AI, internet, de telefoon en oplichting herkennen. Voor bibliotheken, gemeenten, welzijnsorganisaties en seniorenverenigingen.',
+      h1: 'AI en internet voor senioren',
+      lead: 'Workshops over de telefoon, internet en AI, in een kleine groep en in een rustig tempo. Voor bibliotheken, gemeenten, welzijnsorganisaties en verenigingen die iets voor ouderen willen organiseren.',
+      introH: 'Online zijn ze al. AI is nieuw.',
+      intro: [
+        'Van de 65- tot 75-jarigen is 94 procent elke dag online, en van de 75-plussers 73 procent (CBS, 2025). AI gebruiken er nog weinig: ongeveer één op de vijf mensen van 65 tot 75, en één op de tien 75-plussers (CBS, 2026).',
+        'Ze krijgen er wel mee te maken. Een zoekmachine geeft een antwoord dat AI heeft geschreven, en nepberichten zien er steeds echter uit. In onderzoek van SeniorWeb zegt 80 procent van de ouderen zich zorgen te maken of ze zien wat door AI is gemaakt.',
+        'In deze workshops proberen mensen het zelf uit, op hun eigen telefoon of tablet. Vragen stellen mag altijd, ook drie keer dezelfde.',
+      ],
+      coreH: 'Vijf onderwerpen om uit te kiezen',
+      coreP: 'Eén onderwerp per bijeenkomst. Boek er een los, of maak er een reeks van.',
+      core: [
+        { h: 'Je telefoon naar je hand zetten', p: 'Grotere letters, minder meldingen, foto’s terugvinden en doorsturen, en videobellen met de familie.' },
+        { h: 'Dingen vinden en regelen', p: 'Zoeken op internet, een reclame herkennen tussen de resultaten, een route opzoeken en een QR-code scannen. Inloggen met DigiD leggen we uit, maar niemand hoeft in de groep in te loggen.' },
+        { h: 'Een gesprek met AI', p: 'Wat is ChatGPT, en wat heb je eraan? We beginnen met iets van alledag, zoals koken, een brief of een uitje met de kleinkinderen.', quote: 'Ik heb courgette, rijst en twee eieren in huis. Geef me een makkelijk recept voor twee personen, zonder ui.' },
+        { h: 'Echt of nep', p: 'We bekijken nepberichten, valse telefoontjes en beelden die met AI zijn gemaakt. De belangrijkste gewoonte: hang op, en bel zelf terug op een nummer dat je al kende.', quote: 'Hoi mam, mijn telefoon is stuk. Dit is mijn nieuwe nummer. Kun je vandaag iets voor me betalen?' },
+        { h: 'Wat je AI beter niet vertelt', p: 'Je burgerservicenummer, je bankgegevens en je wachtwoorden houd je voor jezelf. En AI maakt fouten, dus met vragen over je gezondheid ga je naar je huisarts of apotheek.' },
+      ],
+      doH: 'Zo gaat een bijeenkomst',
+      do: [
+        'Een kleine groep, zodat ik bij iedereen langs kan lopen',
+        'Oefenen op je eigen telefoon of tablet, stap voor stap en in gewone woorden',
+        'Eén ding per keer, met tijd om het nog eens te doen',
+        'Een pauze met koffie, want van elkaar leer je ook veel',
+        'De stappen op papier mee naar huis, in grote letters',
+      ],
+      isNew: 'Deze workshops zijn nieuw. Ik heb ze nog niet eerder gegeven en zoek een bibliotheek of vereniging om mee te beginnen. Mijn studie Toegepaste Psychologie en mijn AI-trainingen voor teams zijn het vertrekpunt.',
+      facts: [['Duur', 'Anderhalf uur per bijeenkomst'], ['Groep', 'Tot 12 mensen'], ['Waar', 'Bij jullie op locatie'], ['Vorm', 'Losse workshop, reeks, of training voor vrijwilligers'], ['Prijs', 'In overleg, per bijeenkomst']],
+      faq: [
+        ['Ik wil zelf een cursus volgen. Kan dat?', 'Deze workshops worden geboekt door organisaties. Zoek je iets voor jezelf, vraag dan bij de bibliotheek in je buurt wat er is. Het Nationaal Ouderenfonds geeft gratis workshops onder de naam Welkom Online, en SeniorWeb heeft leslocaties door het hele land.'],
+        ['Wat voegt dit toe aan het gratis aanbod?', 'Voor de eerste stappen op internet is er al veel goeds. Deze workshops zijn vooral een aanvulling op het gebied van AI en nepberichten, want dat verandert snel. Heb je zelf al een aanbod, dan stemmen we het daarop af.'],
+        ['Kun je ook onze vrijwilligers trainen?', 'Ja. Zij oefenen dan met dezelfde onderwerpen, en met uitleggen zonder het over te nemen. Daarna kunnen ze zelf bijeenkomsten geven.'],
+        ['Moeten deelnemers al iets kunnen?', 'Nee. Vooraf vraag ik wat voor telefoon mensen hebben en wat ze willen leren. Is het verschil in de groep groot, dan maken we liever twee groepen.'],
+        ['Wat moeten wij regelen?', 'Een rustige ruimte, wifi, een scherm en koffie. Fijn is ook iemand van jullie die de deelnemers kent en kan helpen.'],
+        ['Kunnen familieleden meekomen?', 'Graag zelfs. Een kind of kleinkind dat meekijkt, kan thuis verder helpen.'],
+      ],
+      sources: [
+        ['CBS: dagelijks online, naar leeftijd (2025)', cbsOnline],
+        ['CBS: meer mensen gebruiken AI (2026)', cbsAi],
+        ['Rodi: onderzoek van SeniorWeb over AI (oktober 2026)', seniorWeb],
+        ['Nationaal Ouderenfonds: Welkom Online', welkom],
+      ],
+      checked: '27 december 2026',
+    },
+    en: {
+      name: 'AI and internet for seniors',
+      title: 'AI and internet workshops for seniors | Jesco Trainingen',
+      description: 'Workshops for older adults in the Netherlands on AI, the internet, smartphones and spotting scams. For libraries, municipalities and community groups.',
+      h1: 'AI and internet for seniors',
+      lead: 'Workshops on smartphones, the internet and AI, in a small group and at a calm pace. For libraries, municipalities, welfare organisations and associations that want to organise something for older adults.',
+      introH: 'They’re already online. AI is new.',
+      intro: [
+        'In the Netherlands, 94 per cent of people aged 65 to 75 are online every day, and 73 per cent of those over 75 (Statistics Netherlands, 2025). Few of them use AI: about one in five people aged 65 to 75, and one in ten over 75 (Statistics Netherlands, 2026).',
+        'They do come across it. A search engine shows an answer written by AI, and fake messages look more and more real. In a survey by SeniorWeb, 80 per cent of older adults said they worry about recognising what AI has made.',
+        'In these workshops people try it themselves, on their own phone or tablet. Questions are always welcome, even the same one three times.',
+      ],
+      coreH: 'Five topics to choose from',
+      coreP: 'One topic per session. Book one, or turn them into a series.',
+      core: [
+        { h: 'Making your phone work for you', p: 'Larger letters, fewer notifications, finding and sending photos, and video calls with family.' },
+        { h: 'Finding and arranging things', p: 'Searching the internet, spotting an ad among the results, looking up a route and scanning a QR code. We explain how to log in with DigiD, but nobody has to log in during the session.' },
+        { h: 'A conversation with AI', p: 'What is ChatGPT, and what can you do with it? We start with something from daily life, such as cooking, a letter or a day out with the grandchildren.', quote: 'I have a courgette, rice and two eggs at home. Give me an easy recipe for two people, without onion.' },
+        { h: 'Real or fake', p: 'We look at fake messages, false phone calls and images made with AI. The most important habit: hang up, and call back yourself on a number you already had.', quote: 'Hi mum, my phone is broken. This is my new number. Could you pay something for me today?' },
+        { h: 'What not to tell AI', p: 'Keep your citizen service number, bank details and passwords to yourself. AI also makes mistakes, so take questions about your health to your doctor or pharmacist.' },
+      ],
+      doH: 'What a session looks like',
+      do: [
+        'A small group, so I can stop by everyone',
+        'Practising on your own phone or tablet, step by step and in plain words',
+        'One thing at a time, with room to do it again',
+        'A coffee break, because people learn a lot from each other too',
+        'The steps on paper to take home, in large print',
+      ],
+      isNew: 'These workshops are new. I haven’t given them before, and I’m looking for a library or association to start with. My degree in Applied Psychology and my AI training for teams are the starting point.',
+      facts: [['Length', 'An hour and a half per session'], ['Group', 'Up to 12 people'], ['Where', 'At your location'], ['Format', 'Single workshop, series, or training for volunteers'], ['Language', 'Dutch or English'], ['Price', 'To be agreed, per session']],
+      faq: [
+        ['I’d like to take a course myself. Can I?', 'These workshops are booked by organisations. If you’re looking for something for yourself, ask your local library what’s on. The Nationaal Ouderenfonds runs free workshops called Welkom Online, and SeniorWeb has teaching locations across the Netherlands.'],
+        ['What does this add to the free courses?', 'There’s already plenty of good help with first steps online. These workshops mainly add AI and fake messages, because that changes quickly. If you already offer courses, we’ll plan around them.'],
+        ['Can you train our volunteers too?', 'Yes. They practise with the same topics, and with explaining without taking over. After that they can run sessions themselves.'],
+        ['Do participants need any experience?', 'No. Beforehand I ask what kind of phone people have and what they want to learn. If the group varies a lot, two groups work better.'],
+        ['What do we need to arrange?', 'A quiet room, wifi, a screen and coffee. It also helps to have someone there who knows the participants.'],
+        ['Can relatives come along?', 'Please do. A child or grandchild who joins in can carry on helping at home.'],
+      ],
+      sources: [
+        ['Statistics Netherlands: online daily, by age (2025, in Dutch)', cbsOnline],
+        ['Statistics Netherlands: more people use AI (2026, in Dutch)', cbsAi],
+        ['Rodi: SeniorWeb survey on AI (October 2026, in Dutch)', seniorWeb],
+        ['Nationaal Ouderenfonds: Welkom Online (in Dutch)', welkom],
+      ],
+      checked: '27 December 2026',
     },
   },
 };

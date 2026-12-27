@@ -1,5 +1,5 @@
 ---
-// Eén view voor de vier themapagina's. De teksten staan in src/data/services.ts.
+// Eén view voor de themapagina's. De teksten staan in src/data/services.ts.
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
@@ -41,7 +41,7 @@ const schema = [
   },
 ];
 // De gratis handleiding die bij deze training past.
-const guideFor = { copilot: 'guideCopilot', literacy: 'guideCheck', workgroup: 'guidePolicy', council: 'guidePolicy' } as const;
+const guideFor = { copilot: 'guideCopilot', literacy: 'guideCheck', workgroup: 'guidePolicy', council: 'guidePolicy', seniors: 'guideCheck' } as const;
 const guide = guideFor[service];
 const others = serviceKeys.filter((k) => k !== service);
 ---
@@ -123,7 +123,7 @@ const others = serviceKeys.filter((k) => k !== service);
     <section class="wrap sources">
       <h2>{L('Bronnen', 'Sources')}</h2>
       <ul>{c.sources.map(([t, u]) => <li><a href={u} rel="noopener">{t}</a></li>)}</ul>
-      <p>{L('Laatst gecontroleerd op 24 december 2026.', 'Last checked on 24 December 2026.')}</p>
+      <p>{L(`Laatst gecontroleerd op ${c.checked ?? '24 december 2026'}.`, `Last checked on ${c.checked ?? '24 December 2026'}.`)}</p>
     </section>
   )}
 </Base>

@@ -8,6 +8,7 @@ export const routes = {
   literacy: { nl: '/training/ai-geletterdheid/', en: '/en/training/ai-literacy/' },
   workgroup: { nl: '/training/ai-werkgroep/', en: '/en/training/ai-working-group/' },
   council: { nl: '/training/ondernemingsraad/', en: '/en/training/works-council/' },
+  seniors: { nl: '/training/ai-en-internet-voor-senioren/', en: '/en/training/ai-and-internet-for-seniors/' },
   experiences: { nl: '/ervaringen/', en: '/en/experiences/' },
   tools: { nl: '/tools/', en: '/en/tools/' },
   toolCompass: { nl: '/tools/adoptiekompas/', en: '/en/tools/adoption-compass/' },
