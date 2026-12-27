@@ -1,13 +1,11 @@
 ---
 // Eén view voor alle handleidingen. Teksten: src/data/guides.nl.ts en guides.en.ts.
-import { existsSync } from 'node:fs';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import WorkdayOffer from '../components/WorkdayOffer.astro';
 import { path, type Lang } from '../i18n';
 import { site } from '../data/site';
-import { euro } from '../data/werkbladen';
-import { guides, guideKeys, guideProducts, guideText, published, updated, type GuideKey } from '../data/guides';
-import { guideShopId } from '../data/shop';
+import { guides, freeGuideKeys, workdayKeys, workdayGuides, workdayPrices, isWorkday, guideText, published, updated, type GuideKey } from '../data/guides';
 import { ogKeyFor } from '../lib/og';
 
 interface Props { lang: Lang; guide: GuideKey }
@@ -20,14 +18,10 @@ const words = guideText(c).split(/\s+/).length;
 const minutes = Math.max(1, Math.round(words / 200));
 const checked = new Date(updated).toLocaleDateString(L('nl-NL', 'en-GB'), { day: 'numeric', month: 'long', year: 'numeric' });
 
-// Te koop is een handleiding pas als hij in guideProducts staat. Ontbreekt de pdf, dan stopt de build.
-const product = guideProducts[guide];
-for (const f of Object.values(product?.files ?? {})) {
-  if (!existsSync(`private/handleidingen/${f}`)) throw new Error(`Handleiding te koop gezet, maar private/handleidingen/${f} ontbreekt.`);
-}
-if (product && product.priceCents <= 0) throw new Error(`Handleiding ${guide} heeft geen prijs.`);
+// Bij de AI-handleidingen staat het koopblok bovenaan. Copilot heeft ook een gratis handleiding, daar staat het eronder.
+const workday = isWorkday(guide) ? guide : null;
+const sales = workday !== null && workday !== 'guideCopilot';
 const image = abs(`/og/${ogKeyFor(path(guide, lang), lang)}.png`);
-const mail = `mailto:${site.email}?subject=${encodeURIComponent(`${L('Handleiding', 'Guide')}: ${c.name}`)}`;
 
 const schema = [
   {
@@ -51,16 +45,19 @@ const schema = [
       { '@type': 'ListItem', position: 3, name: c.name, item: url },
     ],
   },
-  ...(product ? [{
-    '@context': 'https://schema.org', '@type': 'Product', name: product.title[lang], description: c.teaser, image, url: `${url}#pdf`,
-    brand: { '@type': 'Brand', name: site.name },
-    offers: { '@type': 'Offer', price: (product.priceCents / 100).toFixed(2), priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: `${url}#pdf` },
+  ...(workday ? [{
+    '@context': 'https://schema.org', '@type': 'Product', name: `${workdayGuides[workday].tool} in je werkdag`,
+    description: L(`Nederlandse handleiding als pdf. ${workdayGuides[workday].specialty.nl}.`, `Guide in Dutch, as a PDF. ${workdayGuides[workday].specialty.en}.`),
+    image, url: `${url}#pdf`, brand: { '@type': 'Brand', name: site.name },
+    offers: { '@type': 'Offer', price: (workdayPrices.single / 100).toFixed(2), priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: `${url}#pdf` },
   }] : []),
 ];
-const others = guideKeys.filter((k) => k !== guide);
+// Verkooppagina's verwijzen naar de andere AI's, gratis handleidingen naar elkaar.
+const others = (sales ? workdayKeys : freeGuideKeys).filter((k) => k !== guide);
 ---
 <Base lang={lang} title={c.title} description={c.description} schema={schema} ogType="article">
   <PageHead title={c.h1} lead={c.lead} />
+  {sales && workday && <WorkdayOffer lang={lang} guide={workday} />}
 
   <div class="wrap section grid">
     <aside>
@@ -69,6 +66,7 @@ const others = guideKeys.filter((k) => k !== guide);
         <ul>
           {c.sections.map((s) => <li><a href={`#${s.id}`}>{s.h}</a></li>)}
           <li><a href="#vragen">{L('Veelgestelde vragen', 'Frequently asked questions')}</a></li>
+          {workday && <li><a href="#pdf">{L('De pdf kopen', 'Buy the PDF')}</a></li>}
         </ul>
       </nav>
       <p class="by">
@@ -113,36 +111,13 @@ const others = guideKeys.filter((k) => k !== guide);
     </article>
   </div>
 
-  <section class="vloer" id="pdf">
-    <div class="mat">
-      {product ? (
-        <>
-          <h2>{product.title[lang]}</h2>
-          <p class="mat__p">{L(`Een pdf van ${product.pages} pagina’s, met meer dan er op deze pagina staat:`, `A ${product.pages}-page PDF with more than this page covers:`)}</p>
-          <ul>{product.contents[lang].map((x) => <li>{x}</li>)}</ul>
-          <p class="fout" data-pay-error hidden>{L('Het afrekenen lukte niet. Probeer het later nog eens of mail', 'Checkout didn’t work. Please try again later or email')} <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
-          <form method="post" action="/api/checkout/">
-            <input type="hidden" name="bundle" value={guideShopId(guide)} />
-            <input type="hidden" name="lang" value={lang} />
-            <p class="prijs"><strong>{euro(product.priceCents, lang)}</strong> {L('incl. btw', 'incl. VAT')}</p>
-            <button type="submit" class="btn btn--primary">{L('Koop en download direct', 'Buy and download now')}</button>
-          </form>
-          <p class="mat__p">{Object.keys(product.files).length > 1 ? L('Nederlands en Engels.', 'English and Dutch.') : product.files.nl ? L('In het Nederlands.', 'In Dutch.') : L('In het Engels.', 'In English.')} {L('Je factuur komt per mail. Je mag de pdf gebruiken binnen je eigen organisatie.', 'Your invoice arrives by email. You can use the PDF within your own organisation.')}</p>
-        </>
-      ) : (
-        <>
-          <h2>{L('Hiervan komt ook een pdf', 'A PDF version is coming')}</h2>
-          <p class="mat__p">{L('Deze uitleg is gratis en blijft dat. Ik ga er een uitgebreide handleiding van maken die je kunt kopen. Die is er nu nog niet. Mis je iets, of loop je ergens op vast? Mail het me, dan neem ik het mee.', 'This page is free and will stay free. I’m going to turn it into a longer guide that you can buy. It isn’t available yet. Is something missing, or are you stuck? Email me and I’ll take it into account.')}</p>
-          <a class="btn btn--primary" href={mail}>{L('Mail Jesse', 'Email Jesse')}</a>
-        </>
-      )}
-    </div>
-  </section>
+  {workday === 'guideCopilot' && <WorkdayOffer lang={lang} guide={workday} />}
 
   <section class="wrap section two">
     <h2>{L('Andere handleidingen', 'Other guides')}</h2>
     <ul class="links">
       {others.map((k) => <li><a href={path(k, lang)}>{guides[lang][k].h1}</a></li>)}
+      <li><a href={path('guides', lang)}>{sales ? L('Alle handleidingen op een rij', 'All guides side by side') : L('Handleidingen per AI, als pdf', 'Guides per AI tool, as a PDF')}</a></li>
       <li><a href={path('training', lang)}>{L('Liever samen oefenen? Bekijk de training', 'Rather practise together? See the training')}</a></li>
     </ul>
   </section>
@@ -171,11 +146,6 @@ const others = guideKeys.filter((k) => k !== guide);
   .vel button { flex-shrink: 0; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--forest); background: #fff; color: var(--forest); font: 600 0.9375rem/1 var(--sans); cursor: pointer; }
   .vel button:hover { background: var(--forest); color: #fff; }
   .sources { font-size: 1rem; } .sources h2 { font-size: 1.25rem; }
-  .mat__p { margin: 16px 0 26px; max-width: 60ch; font-size: 1.125rem; line-height: 1.6; color: var(--ink-2); }
-  .mat ul { margin: 0 0 28px; padding-left: 1.2em; font-size: 1.125rem; line-height: 1.6; }
-  .mat form { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
-  .prijs strong { font-size: 1.8rem; font-weight: 600; }
-  .fout { margin-bottom: 20px; padding: 14px 18px; background: var(--lime); border-radius: 12px; }
   .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 32px 72px; align-items: start; }
   .links { list-style: none; margin: 0; padding: 0; font-size: clamp(1.25rem, 2vw, 1.6rem); font-weight: 500; display: flex; flex-direction: column; gap: 14px; }
   .links a { text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
@@ -205,7 +175,4 @@ const others = guideKeys.filter((k) => k !== guide);
       }
     });
   });
-  if (new URLSearchParams(location.search).get('betaling') === 'fout') {
-    document.querySelector<HTMLElement>('[data-pay-error]')?.removeAttribute('hidden');
-  }
 </script>

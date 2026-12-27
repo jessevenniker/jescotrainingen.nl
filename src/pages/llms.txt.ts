@@ -3,7 +3,8 @@ import { getCollection } from 'astro:content';
 import { path, researchPath, type Lang } from '../i18n';
 import { site } from '../data/site';
 import { services, serviceKeys } from '../data/services';
-import { guides, guideKeys } from '../data/guides';
+import { guides, guideKeys, workdayPrices, workdayTeamMax } from '../data/guides';
+import { euro } from '../data/werkbladen';
 
 // llms.txt: een overzicht van de site voor AI-assistenten (ChatGPT, Claude, Perplexity).
 // Wordt bij elke build opnieuw gemaakt, zodat nieuwe kennisbankartikelen er vanzelf in komen.
@@ -34,7 +35,7 @@ Full text of all articles and guides: ${abs('/llms-full.txt')}
 - [Training: AI in je werk](${abs(path('training', 'nl'))}): AI-training vanuit de psychologie: opbouw, AI-geletterdheid, prijs en veelgestelde vragen
 ${topics('nl')}
 - [Masterclass Effectief vergaderen](${abs(path('masterclass', 'nl'))}): psychologie, praktijk en AI voor vergaderingen, prijs op aanvraag
-- [Handleidingen](${abs(path('guides', 'nl'))}): gratis uitleg over AI op het werk, met prompts en een AI-beleid om te kopiëren
+- [Handleidingen](${abs(path('guides', 'nl'))}): gratis uitleg over AI op het werk, en zes Nederlandse pdf’s (één per AI): ${euro(workdayPrices.single, 'nl')} per stuk, ${euro(workdayPrices.all, 'nl')} voor alle zes, ${euro(workdayPrices.team, 'nl')} voor een team tot ${workdayTeamMax} mensen, incl. btw
 ${guideList('nl')}
 - [Tools en werkbladen](${abs(path('tools', 'nl'))}): gratis AI-adoptiekompas en weekmeter, en werkbladen voor medewerkers (€19,95) en leidinggevenden (€29,95), direct te downloaden
 - [Ervaringen](${abs(path('experiences', 'nl'))}): scores en reacties van deelnemers
@@ -48,7 +49,7 @@ ${await articles('nl')}
 - [Training: AI at work](${abs(path('training', 'en'))}): AI training grounded in psychology: structure, AI literacy, price and FAQ
 ${topics('en')}
 - [Effective Meetings masterclass](${abs(path('masterclass', 'en'))}): psychology, practice and AI for meetings, price on request
-- [Guides](${abs(path('guides', 'en'))}): free explanations of using AI at work, with prompts and an AI policy template to copy
+- [Guides](${abs(path('guides', 'en'))}): free explanations of using AI at work, and six PDFs in Dutch (one per AI tool): ${euro(workdayPrices.single, 'en')} each, ${euro(workdayPrices.all, 'en')} for all six, ${euro(workdayPrices.team, 'en')} for a team of up to ${workdayTeamMax}, incl. VAT
 ${guideList('en')}
 - [Tools and worksheets](${abs(path('tools', 'en'))}): free AI adoption compass and weekly check, plus worksheets for employees (€19.95) and managers (€29.95), instant download
 - [Reviews](${abs(path('experiences', 'en'))}): participant scores and comments

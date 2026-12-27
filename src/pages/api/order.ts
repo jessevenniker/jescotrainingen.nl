@@ -10,14 +10,14 @@ export const GET: APIRoute = async ({ url }) => {
   try {
     const order = await paidItem(sessionId);
     if (!order) return new Response(JSON.stringify({ ok: false }), { status: 404, headers });
-    const q = (lang: 'nl' | 'en') => `/api/download/?session_id=${encodeURIComponent(sessionId)}&lang=${lang}`;
+    const q = (name: string) => `/api/download/?session_id=${encodeURIComponent(sessionId)}&file=${encodeURIComponent(name)}`;
     return new Response(
       JSON.stringify({
         ok: true,
         bundle: order.item.id,
         title: order.item.title,
         email: order.email,
-        files: order.item.files.map((f) => ({ ...f, url: q(f.lang) })),
+        files: order.item.files.map((f) => ({ ...f, url: q(f.name) })),
       }),
       { status: 200, headers },
     );

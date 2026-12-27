@@ -1,0 +1,107 @@
+---
+// Koopblok voor een handleiding "… in je werkdag": wat erin zit, drie keuzes en één knop naar Stripe.
+import { existsSync } from 'node:fs';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { path, type Lang } from '../i18n';
+import { site } from '../data/site';
+import { euro } from '../data/werkbladen';
+import { workdayGuides, workdayFile, workdayPrices, workdayTeamMax, workdayPages, type WorkdayKey } from '../data/guides';
+import { ALL_GUIDES_ID, guideShopId } from '../data/shop';
+
+interface Props { lang: Lang; guide: WorkdayKey }
+const { lang, guide } = Astro.props;
+const L = (nl: string, en: string) => (lang === 'en' ? en : nl);
+const g = workdayGuides[guide];
+if (!existsSync(`private/handleidingen/${workdayFile(g.slug)}`)) {
+  throw new Error(`private/handleidingen/${workdayFile(g.slug)} ontbreekt. Zonder dat bestand krijgt een klant na betaling niets.`);
+}
+const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/images/gidsen/*.png', { eager: true });
+const cover = covers[`../assets/images/gidsen/${g.slug}.png`]!.default;
+
+const contents = lang === 'en'
+  ? [
+      `Setting up ${g.tool} safely for work`,
+      'Questions to copy for email, meetings and reports',
+      'Templates for your instructions, a fixed helper and minutes',
+      'Three five-minute exercises',
+      'A traffic light for what can and can’t go in',
+      'A form for team agreements and a cheat sheet to put up',
+    ]
+  : [
+      `${g.tool} veilig instellen voor je werk`,
+      'Vragen om over te nemen voor mail, overleg en verslagen',
+      'Sjablonen voor je instructies, een vaste hulp en notulen',
+      'Drie oefeningen van vijf minuten',
+      'Een stoplicht voor wat er wel en niet in mag',
+      'Een invulblad voor teamafspraken en een spiekbrief om op te hangen',
+    ];
+// De Mistral-pdf heeft alleen bij de eerste stappen schermafbeeldingen.
+const screens = guide === 'guideMistral'
+  ? L('Met uitleg per knop.', 'With an explanation of each button.')
+  : L('Met schermafbeeldingen uit december 2026.', 'With screenshots from December 2026.');
+const choices = [
+  { id: guideShopId(guide), price: workdayPrices.single, name: L('Voor jezelf', 'For yourself'), note: L('Eén persoon', 'One person') },
+  { id: guideShopId(guide, true), price: workdayPrices.team, name: L('Voor je team', 'For your team'), note: L(`Tot ${workdayTeamMax} mensen`, `Up to ${workdayTeamMax} people`) },
+  { id: ALL_GUIDES_ID, price: workdayPrices.all, name: L('Alle zes de handleidingen', 'All six guides'), note: L('Eén persoon', 'One person') },
+];
+---
+<section class="vloer" id="pdf">
+  <div class="mat koop">
+    <Image class="kaft" src={cover} width={340} densities={[1, 2]} alt={L(`Voorkant van de handleiding ${g.tool} in je werkdag`, `Cover of the Dutch guide ${g.tool} in je werkdag`)} />
+    <div>
+      <h2>{g.tool} in je werkdag</h2>
+      <p class="koop__p">{L(`Een pdf van ${workdayPages} pagina’s in gewoon Nederlands.`, `A ${workdayPages}-page PDF, written in plain Dutch.`)} {screens}</p>
+      <ul>{contents.map((x) => <li>{x}</li>)}</ul>
+      <p class="fout" data-pay-error hidden role="alert">{L('Het afrekenen lukte niet. Probeer het later nog eens of mail', 'Checkout didn’t work. Please try again later or email')} <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      <form method="post" action="/api/checkout/">
+        <input type="hidden" name="lang" value={lang} />
+        <fieldset>
+          <legend>{L('Voor wie koop je hem?', 'Who is it for?')}</legend>
+          {choices.map((c, i) => (
+            <label>
+              <input type="radio" name="bundle" value={c.id} checked={i === 0} />
+              <span class="naam">{c.name}<small>{c.note}</small></span>
+              <strong>{euro(c.price, lang)}</strong>
+            </label>
+          ))}
+        </fieldset>
+        <button type="submit" class="btn btn--primary">{L('Afrekenen en downloaden', 'Pay and download')}</button>
+      </form>
+      <p class="koop__klein">
+        {L('Prijzen zijn inclusief btw. Je betaalt via Stripe en krijgt de factuur per mail.', 'Prices include VAT. You pay through Stripe and get your invoice by email.')}
+        {L('Boek je een', 'If you book a')} <a href={path('training', lang)}>{L('training', 'training session')}</a>{L(', dan krijg je de handleiding er gratis bij.', ', the guide is included for free.')}
+        {L(`Deze handleiding is niet gemaakt of goedgekeurd door de maker van ${g.tool}.`, `This guide wasn’t made or approved by the maker of ${g.tool}.`)}
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .koop { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 32px clamp(32px, 5vw, 72px); align-items: start; }
+  .kaft { width: 100%; border-radius: 4px; box-shadow: 0 2px 14px rgb(29 42 21 / 0.22); }
+  h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); }
+  .koop__p { margin: 14px 0 18px; font-size: 1.1875rem; line-height: 1.55; color: var(--ink-2); }
+  ul { margin: 0 0 28px; padding-left: 1.2em; font-size: 1.0625rem; line-height: 1.55; display: flex; flex-direction: column; gap: 6px; }
+  li::marker { color: var(--green); }
+  fieldset { margin: 0 0 20px; padding: 0; border: 0; min-width: 0; }
+  legend { padding: 0 0 8px; font-weight: 600; font-size: 1.125rem; }
+  label { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 10px 0; border-top: 1px solid var(--rule); cursor: pointer; font-size: 1.125rem; }
+  label:last-of-type { border-bottom: 1px solid var(--rule); }
+  input[type='radio'] { width: 22px; height: 22px; margin: 0; flex-shrink: 0; accent-color: var(--forest); }
+  .naam { flex: 1; font-weight: 500; line-height: 1.3; }
+  small { display: block; font-size: 1rem; font-weight: 400; color: var(--muted); }
+  strong { font-weight: 600; font-size: 1.25rem; white-space: nowrap; }
+  .koop__klein { margin: 20px 0 0; font-size: 1rem; line-height: 1.55; color: var(--ink-2); }
+  .fout { margin: 0 0 20px; padding: 14px 18px; background: var(--lime); border-radius: 12px; }
+  @media (max-width: 820px) {
+    .koop { grid-template-columns: minmax(0, 1fr); }
+    .kaft { width: min(200px, 60%); }
+  }
+</style>
+
+<script>
+  if (new URLSearchParams(location.search).get('betaling') === 'fout') {
+    document.querySelector<HTMLElement>('[data-pay-error]')?.removeAttribute('hidden');
+  }
+</script>

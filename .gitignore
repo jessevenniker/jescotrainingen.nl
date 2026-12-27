@@ -18,3 +18,6 @@ linkedin/
 
 # Interne plannen en ontwerpvoorstellen, met foto's van deelnemers (niet in de openbare repo)
 voorstellen/
+
+# Betaalde handleidingen: niet in git zolang de repo openbaar is. `npm run live` neemt ze mee naar Vercel.
+private/handleidingen/

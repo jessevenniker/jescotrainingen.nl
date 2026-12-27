@@ -33,7 +33,7 @@ async function stripe(path: string, init?: { method?: string; body?: URLSearchPa
 /** Maakt een Stripe Checkout-sessie voor één product en geeft de betaal-URL terug. */
 export async function createCheckout(opts: { item: ShopItem; lang: 'nl' | 'en'; origin: string }) {
   const { item } = opts;
-  let price = env(item.stripePriceEnv);
+  let price = item.stripePrice || (item.stripePriceEnv && env(item.stripePriceEnv));
   if (!price) throw new Error(`Geen Stripe-prijs ingesteld voor ${item.id}`);
   // Een product-ID (prod_…) mag ook: dan gebruiken we de standaardprijs van dat product.
   if (price.startsWith('prod_')) {
@@ -44,7 +44,8 @@ export async function createCheckout(opts: { item: ShopItem; lang: 'nl' | 'en'; 
   }
   const thanks = path('toolThanks', opts.lang);
   const back = `${path(item.back.route, opts.lang)}#${item.back.anchor}`;
-  const both = item.files.length > 1;
+  const both = new Set(item.files.map((f) => f.lang)).size > 1;
+  const many = item.files.length > 1;
 
   const p = new URLSearchParams();
   p.set('mode', 'payment');
@@ -73,8 +74,8 @@ export async function createCheckout(opts: { item: ShopItem; lang: 'nl' | 'en'; 
   p.set(
     'custom_text[submit][message]',
     opts.lang === 'nl'
-      ? `Na betaling kun je de pdf’s direct downloaden${both ? ', in het Nederlands en het Engels' : ''}.`
-      : `After payment you can download the PDFs straight away${both ? ', in English and Dutch' : ''}.`,
+      ? `Na betaling kun je de ${many ? 'pdf’s' : 'pdf'} direct downloaden${both ? ', in het Nederlands en het Engels' : ''}.`
+      : `After payment you can download the ${many ? 'PDFs' : 'PDF'} straight away${both ? ', in English and Dutch' : ', in Dutch'}.`,
   );
 
   const session = await stripe('/checkout/sessions', { method: 'POST', body: p });

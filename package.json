@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "werkbladen": "node scripts/werkbladen.mjs",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "live": "bash scripts/live.sh"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

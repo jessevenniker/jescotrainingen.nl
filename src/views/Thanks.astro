@@ -12,7 +12,7 @@ const copy = {
     h1: 'Bedankt voor je bestelling.',
     lead: 'Je bestanden staan hieronder klaar. Je factuur komt per mail.',
     loading: 'Je bestelling wordt opgehaald…',
-    ready: 'Download je bestanden',
+    ready: 'Download je pdf',
     nl: 'Nederlands',
     en: 'Engels',
     keep: 'Deze downloadlinks blijven 30 dagen werken. Bewaar de bestanden op je computer.',
@@ -25,7 +25,7 @@ const copy = {
     h1: 'Thank you for your order.',
     lead: 'Your files are ready below. Your invoice is on its way by email.',
     loading: 'Fetching your order…',
-    ready: 'Download your files',
+    ready: 'Download your PDF',
     nl: 'Dutch',
     en: 'English',
     keep: 'These download links keep working for 30 days. Save the files to your computer.',
@@ -79,7 +79,7 @@ const ui = { nl: copy.nl, en: copy.en };
             const a = document.createElement('a');
             a.className = f.lang === lang ? 'btn btn--primary' : 'btn btn--line';
             a.href = f.url;
-            a.textContent = `${labels[lang].ready} (${labels[lang][f.lang]})`;
+            a.textContent = f.label ? `Download ${f.label}` : `${labels[lang].ready} (${labels[lang][f.lang]})`;
             files.append(a);
           }
           show('ready');

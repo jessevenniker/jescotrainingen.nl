@@ -1,4 +1,4 @@
-import type { GuideCopy, GuideKey } from './guides';
+import type { GuideCopy, FreeGuideKey } from './guides';
 
 const msVersies = 'https://learn.microsoft.com/en-us/copilot/plan/copilot-overview';
 const msData = 'https://learn.microsoft.com/en-us/copilot/plan/enterprise-data-protection';
@@ -8,7 +8,7 @@ const ap = 'https://www.autoriteitpersoonsgegevens.nl/en/current/caution-use-of-
 const act = 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX%3A32026R1744';
 const faqEu = 'https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers';
 
-export const guidesNl: Record<GuideKey, GuideCopy> = {
+export const guidesNl: Record<FreeGuideKey, GuideCopy> = {
   guideCopilot: {
     name: 'Copilot op je werk',
     title: 'Copilot-handleiding: beginnen op je werk | Jesco Trainingen',
@@ -17,6 +17,13 @@ export const guidesNl: Record<GuideKey, GuideCopy> = {
     lead: 'Ga naar copilot.cloud.microsoft, log in met je werkaccount en geef Copilot één taak die je vandaag toch al moet doen. Hier lees je welke versie je hebt, hoe je de vraag stelt en wat je zelf controleert.',
     teaser: 'Welke versie heb je, hoe begin je en wat mag erin? Met vier prompts om te kopiëren.',
     sections: [
+      {
+        id: 'sterk', h: 'Waar is Copilot sterk in?',
+        blocks: [
+          { t: 'p', v: 'Copilot is sterk in werken met je mail, agenda en documenten in Microsoft 365. Hij zit in programma’s die je misschien al gebruikt, zoals Outlook, Teams en Word. Gebruikt je organisatie geen Microsoft 365, dan ligt een andere AI meer voor de hand.' },
+          { t: 'link', v: 'Alle zes naast elkaar staan bij', to: 'guides', label: 'de handleidingen' },
+        ],
+      },
       {
         id: 'versie', h: 'Welke versie van Copilot heb ik?',
         blocks: [

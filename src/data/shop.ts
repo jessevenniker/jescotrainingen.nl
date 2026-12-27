@@ -1,27 +1,25 @@
-// Alles wat via Stripe te koop is: de werkbladbundels en, zodra ze er zijn, de handleidingen als pdf.
+// Alles wat via Stripe te koop is: de werkbladbundels en de handleidingen "… in je werkdag".
 // De betaal- en downloadroutes (src/pages/api/) werken alleen met wat hier uitkomt.
 import { bundles, pdfName } from './werkbladen';
-import { guideKeys, guideProducts, type GuideKey } from './guides';
+import { workdayKeys, workdayGuides, workdayFile, workdayTeamMax, stripePrices, type WorkdayKey } from './guides';
 import type { Lang, RouteKey } from '../i18n';
 
 export interface ShopItem {
   id: string;
   title: Record<Lang, string>;
-  stripePriceEnv: string;
+  /** Prijs-ID uit Stripe, of de omgevingsvariabele waar het in staat. */
+  stripePrice?: string;
+  stripePriceEnv?: string;
   /** Map binnen private/. */
   folder: 'werkbladen' | 'handleidingen';
-  files: { lang: Lang; name: string }[];
+  /** `label` staat op de downloadknop als één bestelling meer handleidingen bevat. */
+  files: { lang: Lang; name: string; label?: string }[];
   /** Pagina en plek waar de klant terugkomt als hij de betaling afbreekt. */
   back: { route: RouteKey; anchor: string };
 }
 
-const guideIds: Record<GuideKey, string> = {
-  guideCopilot: 'gids-copilot',
-  guidePrompts: 'gids-prompts',
-  guidePolicy: 'gids-ai-beleid',
-  guideCheck: 'gids-controleren',
-};
-export const guideShopId = (key: GuideKey) => guideIds[key];
+export const ALL_GUIDES_ID = 'gidsen-alle-zes';
+export const guideShopId = (key: WorkdayKey, team = false) => `gids-${workdayGuides[key].slug}${team ? '-team' : ''}`;
 
 const langs: Lang[] = ['nl', 'en'];
 
@@ -34,18 +32,28 @@ export const shopItems: ShopItem[] = [
     files: langs.map((lang) => ({ lang, name: pdfName(b.id, lang) })),
     back: { route: 'tools', anchor: b.id },
   })),
-  ...guideKeys.flatMap((key): ShopItem[] => {
-    const p = guideProducts[key];
-    if (!p) return [];
-    return [{
-      id: guideIds[key],
-      title: p.title,
-      stripePriceEnv: p.stripePriceEnv,
+  ...workdayKeys.flatMap((key) => [false, true].map((team): ShopItem => {
+    const g = workdayGuides[key];
+    const name = `${g.tool} in je werkdag`;
+    return {
+      id: guideShopId(key, team),
+      title: team
+        ? { nl: `${name}, voor een team tot ${workdayTeamMax} mensen`, en: `${name}, for a team of up to ${workdayTeamMax}` }
+        : { nl: name, en: name },
+      stripePrice: stripePrices.guides[key][team ? 'team' : 'single'],
       folder: 'handleidingen',
-      files: langs.flatMap((lang) => (p.files[lang] ? [{ lang, name: p.files[lang]! }] : [])),
+      files: [{ lang: 'nl', name: workdayFile(g.slug) }],
       back: { route: key, anchor: 'pdf' },
-    }];
-  }),
+    };
+  })),
+  {
+    id: ALL_GUIDES_ID,
+    title: { nl: 'Alle zes de handleidingen', en: 'All six guides' },
+    stripePrice: stripePrices.all,
+    folder: 'handleidingen',
+    files: workdayKeys.map((k) => ({ lang: 'nl', name: workdayFile(workdayGuides[k].slug), label: workdayGuides[k].tool })),
+    back: { route: 'guides', anchor: 'alle-zes' },
+  },
 ];
 
 export function shopItem(id: unknown): ShopItem | undefined {

@@ -9,12 +9,15 @@ export const prerender = false;
 // worden alleen uitgegeven als Stripe bevestigt dat de sessie betaald is.
 export const GET: APIRoute = async ({ url }) => {
   const sessionId = url.searchParams.get('session_id') ?? '';
+  const wanted = url.searchParams.get('file');
+  // Oude links (van vóór december 2026) vragen nog om een taal.
   const lang = url.searchParams.get('lang') === 'en' ? 'en' : 'nl';
   try {
     const order = await paidItem(sessionId);
     if (!order) return new Response('Niet gevonden of verlopen.', { status: 404 });
-    const name = order.item.files.find((f) => f.lang === lang)?.name;
-    if (!name) return new Response('Dit bestand is er niet in deze taal.', { status: 404 });
+    // Alleen bestanden die bij deze bestelling horen.
+    const name = order.item.files.find((f) => (wanted ? f.name === wanted : f.lang === lang))?.name;
+    if (!name) return new Response('Dit bestand hoort niet bij je bestelling.', { status: 404 });
     const file = await readFile(join(process.cwd(), 'private', order.item.folder, name));
     return new Response(file, {
       status: 200,

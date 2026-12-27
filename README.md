@@ -53,13 +53,13 @@ De prijzen op de site staan in `src/data/werkbladen.ts`; houd ze gelijk aan Stri
 
 ## Handleidingen
 
-De handleidingen staan op `/handleidingen/` en `/en/guides/`. De teksten staan in `src/data/guides.nl.ts` en `src/data/guides.en.ts`. Controleer bij een wijziging de bronnen en pas `updated` aan in `src/data/guides.ts`.
+De handleidingen staan op `/handleidingen/` en `/en/guides/`. Vier zijn gratis te lezen (`src/data/guides.nl.ts` en `guides.en.ts`). Daarnaast zijn er zes betaalde pdf's "… in je werkdag", één per AI (`src/data/guides-tools.nl.ts` en `guides-tools.en.ts`). Controleer bij een wijziging de bronnen en pas `updated` aan in `src/data/guides.ts`.
 
-**Een handleiding als pdf verkopen:**
-1. Zet de repo op privé. In een openbare repo kan iedereen de pdf gratis downloaden.
-2. Zet de pdf in `private/handleidingen/`.
-3. Maak in Stripe een product met een eenmalige prijs, inclusief btw. Zet het prijs- of product-ID in Vercel, bijvoorbeeld als `STRIPE_PRICE_GIDS_COPILOT`.
-4. Vul de handleiding in bij `guideProducts` in `src/data/guides.ts`. De koopknop, prijs, productgegevens voor Google en download werken dan vanzelf.
+**Verkoop:**
+- De pdf's staan in `private/handleidingen/`. Die map staat niet in git, omdat de repo openbaar is. Bewaar zelf een kopie.
+- Een klant kan een pdf alleen downloaden als Stripe bevestigt dat er betaald is.
+- De prijzen op de site staan in `workdayPrices`, de prijs-ID's uit Stripe in `stripePrices` (allebei in `src/data/guides.ts`). Verander je een prijs, maak dan in Stripe een nieuwe prijs en pas beide aan.
+- Zet live met `npm run live`. Die opdracht neemt de pdf's mee.
 
 ## Wekelijks artikel (automatisch)
 

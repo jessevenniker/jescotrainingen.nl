@@ -60,6 +60,26 @@ const cards: Partial<Record<RouteKey, Record<Lang, Copy>>> = {
     nl: { kicker: 'handleiding', title: 'Microsoft Copilot op je werk: zo begin je.' },
     en: { kicker: 'guide', title: 'Microsoft Copilot at work: how to start.' },
   },
+  guideChatgpt: {
+    nl: { kicker: 'handleiding', title: 'ChatGPT in je werkdag, stap voor stap.' },
+    en: { kicker: 'guide', title: 'ChatGPT in your working day, a guide in Dutch.' },
+  },
+  guideClaude: {
+    nl: { kicker: 'handleiding', title: 'Claude in je werkdag, stap voor stap.' },
+    en: { kicker: 'guide', title: 'Claude in your working day, a guide in Dutch.' },
+  },
+  guideGemini: {
+    nl: { kicker: 'handleiding', title: 'Gemini in je werkdag, stap voor stap.' },
+    en: { kicker: 'guide', title: 'Gemini in your working day, a guide in Dutch.' },
+  },
+  guidePerplexity: {
+    nl: { kicker: 'handleiding', title: 'Perplexity in je werkdag, stap voor stap.' },
+    en: { kicker: 'guide', title: 'Perplexity in your working day, a guide in Dutch.' },
+  },
+  guideMistral: {
+    nl: { kicker: 'handleiding', title: 'Mistral Vibe in je werkdag, stap voor stap.' },
+    en: { kicker: 'guide', title: 'Mistral Vibe in your working day, a guide in Dutch.' },
+  },
   guidePrompts: {
     nl: { kicker: 'handleiding', title: 'Een goede prompt schrijven, met zes voorbeelden.' },
     en: { kicker: 'guide', title: 'How to write a good prompt, with six examples.' },

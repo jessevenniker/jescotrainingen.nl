@@ -1,4 +1,4 @@
-import type { GuideCopy, GuideKey } from './guides';
+import type { GuideCopy, FreeGuideKey } from './guides';
 
 const msVersions = 'https://learn.microsoft.com/en-us/copilot/plan/copilot-overview';
 const msData = 'https://learn.microsoft.com/en-us/copilot/plan/enterprise-data-protection';
@@ -8,7 +8,7 @@ const ap = 'https://www.autoriteitpersoonsgegevens.nl/en/current/caution-use-of-
 const act = 'https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32026R1744';
 const faqEu = 'https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers';
 
-export const guidesEn: Record<GuideKey, GuideCopy> = {
+export const guidesEn: Record<FreeGuideKey, GuideCopy> = {
   guideCopilot: {
     name: 'Copilot at work',
     title: 'Microsoft Copilot guide for work | Jesco Trainingen',
@@ -17,6 +17,13 @@ export const guidesEn: Record<GuideKey, GuideCopy> = {
     lead: 'Go to copilot.cloud.microsoft, sign in with your work account and give Copilot one task you have to do today anyway. Here’s how to tell which version you have, how to ask and what to check yourself.',
     teaser: 'Which version do you have, how do you start and what can go in? With four prompts to copy.',
     sections: [
+      {
+        id: 'strengths', h: 'What is Copilot good at?',
+        blocks: [
+          { t: 'p', v: 'Copilot is strong at working with your email, calendar and documents in Microsoft 365. It’s built into programs you may already use, such as Outlook, Teams and Word. If your organisation doesn’t use Microsoft 365, another AI tool is a more obvious choice.' },
+          { t: 'link', v: 'You can compare all six in', to: 'guides', label: 'the guides' },
+        ],
+      },
       {
         id: 'version', h: 'Which version of Copilot do I have?',
         blocks: [
